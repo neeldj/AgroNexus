@@ -1,0 +1,50 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  letter-spacing: 0;
+}
+
+.auth-page {
+  align-items: center;
+  background:
+    linear-gradient(135deg, rgba(29, 111, 66, 0.13), rgba(183, 121, 31, 0.11)),
+    #f6f7f5;
+  display: flex;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.auth-panel {
+  border: 1px solid rgba(27, 38, 31, 0.12);
+  padding: 32px;
+}
+
+.app-shell {
+  background: #f6f7f5;
+  min-height: 100vh;
+}
+
+.next-actions {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.action-panel {
+  border: 1px solid rgba(27, 38, 31, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  padding: 24px;
+}
