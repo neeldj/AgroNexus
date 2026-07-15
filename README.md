@@ -351,7 +351,7 @@ No SQLite CLI, database server, or manual configuration needed.
 ### One Command to Start
 
 ```powershell
-git clone https://github.com/ArunCS1005/AgriSompu.git
+git clone --branch agrisompu-final-submission-v2 --single-branch https://github.com/ArunCS1005/AgriSompu.git
 cd AgriSompu
 .\START_AGRISOMPO.bat
 ```
