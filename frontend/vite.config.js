@@ -49,7 +49,7 @@ export default defineConfig({
             },
         },
         allowedHosts: [
-            "acquisitions-civilization-mud-forty.trycloudflare.com",
+            ".trycloudflare.com",
           ],
     },
 });
