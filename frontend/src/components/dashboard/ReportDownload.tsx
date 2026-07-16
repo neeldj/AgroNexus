@@ -24,6 +24,7 @@ import {
   Stack,
 } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
+import { getAccessToken } from '../../utils/tokenManager';
 import { gisService } from '../../services/gisService';
 
 interface ReportFilters {
@@ -97,13 +98,13 @@ export const ReportDownload: React.FC<{
   setLoading(true);
 
   try {
-    const token = localStorage.getItem("agrisompo.access_token");
+    const token = getAccessToken();
 
     const response = await fetch("/api/reports/filter", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({
         district: filters.district,

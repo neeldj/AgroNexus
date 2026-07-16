@@ -31,6 +31,20 @@ import {
 } from 'chart.js';
 import axios from 'axios';
 import { getAccessToken } from '../../utils/tokenManager';
+import { gisService } from '../../services/gisService';
+
+const analyticsClient = axios.create({
+  baseURL: '/api/analytics',
+  headers: { 'Content-Type': 'application/json' },
+});
+
+analyticsClient.interceptors.request.use((config) => {
+  const token = getAccessToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 // Register ChartJS components
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Tooltip, Legend, Filler);
@@ -75,15 +89,13 @@ export function Dashboard() {
       try {
         setLoading(true);
 
-        // Fetch analytics dashboard via proxy
-        const token = getAccessToken();
-        const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
-        const analyticsResponse = await axios.get('/api/analytics/dashboard', { headers: authHeaders });
+        // Fetch analytics dashboard via authenticated client
+        const analyticsResponse = await analyticsClient.get('/dashboard');
         console.log('Analytics response:', analyticsResponse.data);
         const analyticsData = analyticsResponse.data;
 
-        // Fetch GIS fields via proxy
-        const gisResponse = await axios.get('/api/gis/fields', { headers: authHeaders });
+        // Fetch GIS fields via authenticated client
+        const gisResponse = await gisService.getFields();
         console.log('GIS response:', gisResponse.data);
         const gisData = gisResponse.data.fields || [];
 
