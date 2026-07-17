@@ -1,6 +1,6 @@
 # GIS Report Service
 
-The GIS Report Service provides geospatial data and mapping capabilities for agricultural fields in the AgriSompo platform.
+The GIS Report Service provides geospatial data and mapping capabilities for agricultural fields in the AgroNexus platform.
 
 ## Features
 

@@ -1,28 +1,38 @@
 package config
 
 import (
-	"log"
+	"log/slog"
 
-	sharedConfig "github.com/agrisompo/shared/config"
+	sharedConfig "github.com/agronexus/shared/config"
 )
 
-// Config holds the application configuration
 type Config struct {
 	DBPath    string
 	JWTSecret string
 	Port      string
+	DemoMode  bool
 }
 
-// LoadConfig loads configuration from environment variables
 func LoadConfig() *Config {
-	// Load .env file
 	if err := sharedConfig.LoadEnvFile(); err != nil {
-		log.Printf("Warning: Could not load .env file: %v", err)
+		slog.Warn("could not load .env file", "error", err)
 	}
+
+	jwtSecret, err := sharedConfig.GetJWTSecret()
+	if err != nil {
+		slog.Error("jwt secret required", "error", err)
+		panic(err)
+	}
+
+	results := []sharedConfig.ValidationResult{}
+	results = append(results, *sharedConfig.ValidateRequired("DB_PATH", "auth-service"))
+	results = append(results, *sharedConfig.ValidatePort("AUTH_SERVICE_PORT", "auth-service"))
+	sharedConfig.FailOnInvalid(results)
 
 	return &Config{
 		DBPath:    sharedConfig.GetDbPath(),
-		JWTSecret: sharedConfig.GetEnv("JWT_SECRET", "agrisompo-platform-secret-key-minimum-256-bits-length-required"),
+		JWTSecret: jwtSecret,
 		Port:      sharedConfig.GetEnv("AUTH_SERVICE_PORT", "8001"),
+		DemoMode:  sharedConfig.GetEnv("DEMO_MODE", "false") == "true",
 	}
 }

@@ -1,4 +1,4 @@
-# AgriSompo — Comprehensive Project Documentation
+# AgroNexus — Comprehensive Project Documentation
 
 ## Overview
 
@@ -40,13 +40,13 @@ Auth Service Customer Service GIS Report Service Port :8001 Port :8004 Port :808
 
 | Service | Module Path | go.mod Location |
 |---------|-------------|-----------------|
-| Auth Service | `github.com/agrisompo/auth-service` | `backend/auth-service/go.mod` |
-| Analytics Service | `github.com/agrisompo/analytics-service` | `backend/analytics-service/go.mod` |
-| GIS Report Service | `github.com/agrisompo/gis-report-service` | `backend/gis-report-service/go.mod` |
-| Customer Service | `github.com/agrisompo/customer-service` | `backend/customer-service/go.mod` |
-| Shared Library | `github.com/agrisompo/shared` | `backend/shared/go.mod` |
+| Auth Service | `github.com/agronexus/auth-service` | `backend/auth-service/go.mod` |
+| Analytics Service | `github.com/agronexus/analytics-service` | `backend/analytics-service/go.mod` |
+| GIS Report Service | `github.com/agronexus/gis-report-service` | `backend/gis-report-service/go.mod` |
+| Customer Service | `github.com/agronexus/customer-service` | `backend/customer-service/go.mod` |
+| Shared Library | `github.com/agronexus/shared` | `backend/shared/go.mod` |
 
-All target Go 1.25.0. Auth, Analytics, GIS services use `replace github.com/agrisompo/shared => ../shared`. Customer service is standalone (no shared dependency).
+All target Go 1.25.0. Auth, Analytics, GIS services use `replace github.com/agronexus/shared => ../shared`. Customer service is standalone (no shared dependency).
 
 ---
 
@@ -436,7 +436,7 @@ Check: `end_date > start_date`
 ---
 
 ## 6. Environment Configuration (`.env`)
-DB_PATH=agri-insurance.db AUTH_SERVICE_PORT=8001 ANALYTICS_SERVICE_PORT=8082 GIS_SERVICE_PORT=8083 FRONTEND_PORT=3000 JWT_SECRET=agrisompo-platform-secret-key-minimum-256-bits-length-required GIN_MODE=debug LOG_LEVEL=info
+DB_PATH=agri-insurance.db AUTH_SERVICE_PORT=8001 ANALYTICS_SERVICE_PORT=8082 GIS_SERVICE_PORT=8083 FRONTEND_PORT=3000 JWT_SECRET=agronexus-platform-secret-key-minimum-256-bits-length-required GIN_MODE=debug LOG_LEVEL=info
 
 
 ### How DB path resolution works

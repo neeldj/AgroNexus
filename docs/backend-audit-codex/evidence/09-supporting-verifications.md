@@ -95,11 +95,11 @@ Repository-wide targeted searches using glob, grep, and direct file reads. For e
 
 | Module | Path | Go Version | Direct Dependencies | Replace Directive |
 |---|---|---|---|---|
-| `github.com/agrisompo/auth-service` | `backend/auth-service/go.mod` | 1.25 | gin, golang-jwt/jwt, google/uuid, x/crypto, shared | `shared => ../shared` |
-| `github.com/agrisompo/analytics-service` | `backend/analytics-service/go.mod` | 1.25 | gin, go-sqlite3, shared | `shared => ../shared` |
-| `github.com/agrisompo/customer-service` | `backend/customer-service/go.mod` | 1.25 | gin, google/uuid, go-sqlite3 | None |
-| `github.com/agrisompo/gis-report-service` | `backend/gis-report-service/go.mod` | 1.25 | gin, go-sqlite3, gofpdf, shared | `shared => ../shared` |
-| `github.com/agrisompo/shared` | `backend/shared/go.mod` | 1.25 | go-sqlite3, testify (test only) | None |
+| `github.com/agronexus/auth-service` | `backend/auth-service/go.mod` | 1.25 | gin, golang-jwt/jwt, google/uuid, x/crypto, shared | `shared => ../shared` |
+| `github.com/agronexus/analytics-service` | `backend/analytics-service/go.mod` | 1.25 | gin, go-sqlite3, shared | `shared => ../shared` |
+| `github.com/agronexus/customer-service` | `backend/customer-service/go.mod` | 1.25 | gin, google/uuid, go-sqlite3 | None |
+| `github.com/agronexus/gis-report-service` | `backend/gis-report-service/go.mod` | 1.25 | gin, go-sqlite3, gofpdf, shared | `shared => ../shared` |
+| `github.com/agronexus/shared` | `backend/shared/go.mod` | 1.25 | go-sqlite3, testify (test only) | None |
 
 ### Version Pinning
 
@@ -157,7 +157,7 @@ Local-only operational scripts exist (not CI/CD):
 | `README.md` | SETUP — Quick start, architecture overview, project structure |
 | `README-docker.md` | DEPLOYMENT — Docker Compose setup instructions |
 | `SETUP.md` | SETUP — Full setup guide including troubleshooting |
-| `# AgriSompo.md` | ARCHITECTURE — Comprehensive project documentation with API reference, DB schema |
+| `# AgroNexus.md` | ARCHITECTURE — Comprehensive project documentation with API reference, DB schema |
 | `CLAUDE.md` | AI_CONTEXT — AI tool audit rules and instructions |
 | `AGENTS.md` | AI_CONTEXT — AI tool audit rules and instructions |
 | `nginx/README.md` | OPERATIONS — Nginx start/stop/test commands |
@@ -176,7 +176,7 @@ Local-only operational scripts exist (not CI/CD):
 
 ### Resolution
 
-**PARTIAL_EVIDENCE** — Basic setup and architecture documentation exists (README.md, SETUP.md, # AgriSompo.md). However, no OpenAPI/Swagger specification, no Architecture Decision Records, no operational runbooks exist. Missing customer-service README.
+**PARTIAL_EVIDENCE** — Basic setup and architecture documentation exists (README.md, SETUP.md, # AgroNexus.md). However, no OpenAPI/Swagger specification, no Architecture Decision Records, no operational runbooks exist. Missing customer-service README.
 
 ---
 

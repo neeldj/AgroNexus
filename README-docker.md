@@ -1,4 +1,4 @@
-# Docker setup for AgriSompo
+# Docker setup for AgroNexus
 
 This project can be run as a set of containerized services with Docker Compose.
 

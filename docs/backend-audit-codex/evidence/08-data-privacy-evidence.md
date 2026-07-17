@@ -108,7 +108,7 @@ CONFIRMED: `otps.code` stored as raw TEXT (PII-003). Additionally logged verbati
 
 ### JWT/Session Storage
 
-JWT tokens (PII-023, PII-024) are HMAC-SHA256 signed but NOT encrypted. Payload contains email, user_id, role in base64 (anyone with the token can decode). Default JWT_SECRET is in `.env`: `"agrisompo-platform-secret-key-minimum-256-bits-length-required"`. Refresh tokens (PII-004) stored as raw hex strings in `refresh_tokens.token`.
+JWT tokens (PII-023, PII-024) are HMAC-SHA256 signed but NOT encrypted. Payload contains email, user_id, role in base64 (anyone with the token can decode). Default JWT_SECRET is in `.env`: `"agronexus-platform-secret-key-minimum-256-bits-length-required"`. Refresh tokens (PII-004) stored as raw hex strings in `refresh_tokens.token`.
 
 ### ANALYSIS-08 Logging Observations
 

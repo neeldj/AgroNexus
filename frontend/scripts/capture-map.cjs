@@ -1,6 +1,14 @@
 const { chromium } = require('playwright');
 const path = require('path');
+const fs = require('fs');
+
+const BASE_URL = process.env.REPORT_CAPTURE_BASE_URL || 'http://localhost:3000';
+
 (async () => {
+  console.log("REPORT_CAPTURE_BASE_URL:", BASE_URL);
+
+  const screenshotDir = path.join(__dirname, '..', 'screenshots');
+  fs.mkdirSync(screenshotDir, { recursive: true });
 
   const browser = await chromium.launch({
     headless: true
@@ -46,11 +54,11 @@ const crop = encodeURIComponent(process.argv[4] || "");
 const farmer = encodeURIComponent(process.argv[5] || "");
 
 const url =
-  `http://nginx/dashboard/report-map?district=${district}&crop=${crop}&farmer=${farmer}`;
+  `${BASE_URL}/dashboard/report-map?district=${district}&crop=${crop}&farmer=${farmer}`;
   
 await page.addInitScript((token) => {
     localStorage.setItem(
-        "agrisompo.access_token",
+        "agronexus.access_token",
         token.replace("Bearer ", "")
     );
 }, jwt);
@@ -58,7 +66,7 @@ await page.addInitScript((token) => {
 console.log("JWT RECEIVED:");
 console.log(jwt);
 
-await page.goto("http://nginx", {
+await page.goto(BASE_URL, {
     waitUntil: "networkidle",
 });
 
@@ -69,7 +77,7 @@ await page.goto(url, {
 });
 /*
 const apiResponse = await page.evaluate(async () => {
-    const token = localStorage.getItem("agrisompo.access_token");
+    const token = localStorage.getItem("agronexus.access_token");
 
     const res = await fetch("/api/gis/fields", {
         headers: {
@@ -132,4 +140,7 @@ const map = page.locator(".leaflet-container");
 
   await browser.close();
 
-})();
+})().catch(err => {
+  console.error("capture-map.cjs failed:", err.message);
+  process.exit(1);
+});

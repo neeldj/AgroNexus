@@ -77,7 +77,7 @@
 //           variant="h6"
 //           fontWeight="bold"
 //         >
-//           AgriSompo
+//           AgroNexus
 //         </Typography>
 
 //       </Toolbar>
@@ -213,7 +213,7 @@ export default function CustomerSidebar() {
               fontWeight="bold"
               fontSize={20}
             >
-              AgriSompo
+              AgroNexus
             </Typography>
 
             <Typography

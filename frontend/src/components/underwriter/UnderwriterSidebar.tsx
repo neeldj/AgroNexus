@@ -83,7 +83,7 @@ export default function UnderwriterSidebar() {
             variant="subtitle1"
             sx={{ fontWeight: 700, color: "#f1f5f9", lineHeight: 1.2 }}
           >
-            AgriSompo
+            AgroNexus
           </Typography>
           <Typography
             variant="caption"

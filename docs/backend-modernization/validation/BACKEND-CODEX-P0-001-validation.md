@@ -535,7 +535,7 @@ Both must be explicitly accepted by the user as deliberate behavior changes to u
 
 | ID | Issue | Task | Source Evidence |
 |----|-------|------|----------------|
-| SEC-001 | Hardcoded JWT secret fallback in config.go | P1-002 | `sharedConfig.GetEnv("JWT_SECRET", "agrisompo-platform-secret-key...")` in all services |
+| SEC-001 | Hardcoded JWT secret fallback in config.go | P1-002 | `sharedConfig.GetEnv("JWT_SECRET", "agronexus-platform-secret-key...")` in all services |
 | SEC-002 | gis-report-service passes Authorization header unvalidated to Node subprocess | P0-001 (known) | `report_handler.go:32,79` — DISCOVERY-P0-001-06 |
 | FRONT-001 | underwriterApi missing Bearer token | Frontend alignment | `underwriterApi.ts:3-4` |
 | FRONT-002 | Dashboard.tsx direct port calls receive 401 | Frontend alignment | `Dashboard.tsx:78,83` |
@@ -573,14 +573,14 @@ EVIDENCE:
 
 EVIDENCE:
 - File exists: `backend/shared/middleware/jwt_middleware.go`
-- Package: `github.com/agrisompo/shared/middleware` (declared as `package middleware`)
+- Package: `github.com/agronexus/shared/middleware` (declared as `package middleware`)
 - All 4 services import from same shared package:
-  - `backend/auth-service/cmd/main.go:16` — `"github.com/agrisompo/shared/middleware"`
-  - `backend/analytics-service/cmd/main.go:11` — `"github.com/agrisompo/shared/middleware"`
-  - `backend/customer-service/cmd/main.go:10` — `"github.com/agrisompo/shared/middleware"`
-  - `backend/gis-report-service/cmd/main.go:11` — `"github.com/agrisompo/shared/middleware"`
+  - `backend/auth-service/cmd/main.go:16` — `"github.com/agronexus/shared/middleware"`
+  - `backend/analytics-service/cmd/main.go:11` — `"github.com/agronexus/shared/middleware"`
+  - `backend/customer-service/cmd/main.go:10` — `"github.com/agronexus/shared/middleware"`
+  - `backend/gis-report-service/cmd/main.go:11` — `"github.com/agronexus/shared/middleware"`
 - Shared go.mod includes `github.com/golang-jwt/jwt/v5 v5.3.1` and `github.com/gin-gonic/gin v1.12.0` as dependencies
-- Customer-service added shared dependency via `replace github.com/agrisompo/shared => ../shared`
+- Customer-service added shared dependency via `replace github.com/agronexus/shared => ../shared`
 
 ### ACCEPTANCE_CRITERION_3: Integration tests for each route group confirming 401 on missing/invalid token
 

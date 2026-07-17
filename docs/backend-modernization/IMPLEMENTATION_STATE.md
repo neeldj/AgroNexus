@@ -1,6 +1,6 @@
-# AgriSompu Backend Modernization — Implementation State
+# AgroNexus Backend Modernization — Implementation State
 
-**PROGRAM:** AgriSompu Backend Modernization
+**PROGRAM:** AgroNexus Backend Modernization
 **AUDIT_PHASE:** FROZEN
 **MODERNIZATION_PHASE:** EXECUTION
 

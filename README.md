@@ -1,8 +1,8 @@
-# 🌾 AgriSompo
+# 🌾 AgroNexus
 
 ### Agricultural Insurance GIS & Analytics Platform
 
-AgriSompo is a full-stack agricultural insurance management platform that brings together secure authentication, role-based portals, policy and customer workflows, analytics dashboards, geospatial field visualization, and reporting into a single integrated web application. Built as an internship prototype project, the platform demonstrates how agricultural insurance data — farmer records, policy information, land parcel boundaries, claim histories, and operational analytics — can be unified through a modular multi-service architecture and an interactive geographic interface.
+AgroNexus is a full-stack agricultural insurance management platform that brings together secure authentication, role-based portals, policy and customer workflows, analytics dashboards, geospatial field visualization, and reporting into a single integrated web application. Built as an internship prototype project, the platform demonstrates how agricultural insurance data — farmer records, policy information, land parcel boundaries, claim histories, and operational analytics — can be unified through a modular multi-service architecture and an interactive geographic interface.
 
 ![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript) ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite) ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite) ![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet)
 
@@ -14,7 +14,7 @@ AgriSompo is a full-stack agricultural insurance management platform that brings
 
 Agricultural insurance involves multiple interconnected data domains: farmer identities and contact information, land parcel records with survey numbers and geographic boundaries, insurance policies with coverage terms and premium calculations, claim submissions with loss assessments and document attachments, and operational analytics that inform business decisions. In practice, these data sets are often managed through disconnected spreadsheets, separate software applications, or paper records, making it difficult to see the complete picture of a farmer's relationship with an insurer or to understand the geographic distribution of insured crops and risks.
 
-AgriSompo addresses this challenge by providing a unified digital interface where users can work with farmer and land information, manage insurance policies and claims, view dashboard-level analytics, and explore agricultural field boundaries on an interactive map — all from a single web application. The platform is organized around three role-specific portals: a customer portal for farmers and policyholders, an underwriter portal for insurance professionals managing policies and reviewing claims, and an admin dashboard for system-wide analytics and geographic data visualization.
+AgroNexus addresses this challenge by providing a unified digital interface where users can work with farmer and land information, manage insurance policies and claims, view dashboard-level analytics, and explore agricultural field boundaries on an interactive map — all from a single web application. The platform is organized around three role-specific portals: a customer portal for farmers and policyholders, an underwriter portal for insurance professionals managing policies and reviewing claims, and an admin dashboard for system-wide analytics and geographic data visualization.
 
 The project was developed as an internship prototype implementation. It demonstrates a modular full-stack architecture using four independent Go backend services, a React and TypeScript frontend, SQLite for local persistence, and an automated bootstrap launcher that orchestrates the entire environment from a single command. While the platform is not production-ready, it provides a functionally complete and demonstrable implementation of the core agricultural insurance workflows.
 
@@ -22,7 +22,7 @@ The project was developed as an internship prototype implementation. It demonstr
 
 ## 🎯 Project Objectives
 
-The following objectives guided the development of the AgriSompo platform:
+The following objectives guided the development of the AgroNexus platform:
 
 - Develop a secure, role-aware authentication system that supports distinct user roles within an agricultural insurance context
 - Implement two-step verification using time-limited one-time passwords as a second authentication factor
@@ -46,13 +46,13 @@ Organizations dealing with agricultural insurance must manage information that s
 
 Operational visibility suffers when a farmer's policy status, claim history, and land information cannot be viewed together. Geographic interpretation — understanding where insured fields are located, what crops are being grown in which areas, and how risks are distributed across a region — becomes impractical without spatial data and map-based tools. Generating reports that combine policy data with field geometry requires manual effort across multiple tools.
 
-AgriSompo addresses these difficulties through an integrated web platform that combines farmer and land information, insurance policy management, claim workflows, dashboard analytics, and geographic field visualization in a single application with role-appropriate interfaces for different users.
+AgroNexus addresses these difficulties through an integrated web platform that combines farmer and land information, insurance policy management, claim workflows, dashboard analytics, and geographic field visualization in a single application with role-appropriate interfaces for different users.
 
 ---
 
 ## 📌 Scope of the Project
 
-The current implementation of AgriSompo covers the following areas:
+The current implementation of AgroNexus covers the following areas:
 
 - **Authentication and Authorization**: email and password login, bcrypt password hashing, role-based access control
 - **Two-Factor Verification**: OTP-based second-factor step with 5-minute expiry and single-use enforcement
@@ -74,7 +74,7 @@ The project is a prototype and development implementation. Production concerns s
 
 ## 👥 User Roles and Workflows
 
-AgriSompo supports four user roles, each with a dedicated interface and set of capabilities aligned to their responsibilities within the agricultural insurance workflow.
+AgroNexus supports four user roles, each with a dedicated interface and set of capabilities aligned to their responsibilities within the agricultural insurance workflow.
 
 ### Customer
 
@@ -131,7 +131,7 @@ The farmer role exists within the data model and authentication system as a dist
 
 ## ✨ Major Functional Modules
 
-The implemented functionality of AgriSompo is organized into the following major modules, each contributing to the agricultural insurance workflow.
+The implemented functionality of AgroNexus is organized into the following major modules, each contributing to the agricultural insurance workflow.
 
 ### 🔐 Authentication and Access Control
 
@@ -303,7 +303,7 @@ The architecture is organized into four layers:
 
 ## 🛠️ Implementation Methodology
 
-AgriSompo was implemented as a modular full-stack application with clear separation between the frontend presentation layer, the backend service layer, the data persistence layer, and the runtime orchestration layer.
+AgroNexus was implemented as a modular full-stack application with clear separation between the frontend presentation layer, the backend service layer, the data persistence layer, and the runtime orchestration layer.
 
 **Frontend Implementation.** The user interface was built with React and TypeScript using the Vite build tool for fast development iteration. Material UI provides the component system and visual consistency across role-specific portals. Each role — customer, underwriter, and admin — has its own layout, navigation structure, and page set, protected by route guards that check authentication state and role claims. API communication is structured through dedicated service client modules that attach JWT bearer tokens automatically and handle token refresh on 401 responses. The GIS map interface uses Leaflet with react-leaflet bindings to render OpenStreetMap tile layers and field boundary polygon overlays with crop-type color coding. Dashboard charts use Chart.js and Recharts for policy distributions and field statistics. Form validation is handled through Zod schemas.
 
@@ -315,7 +315,7 @@ AgriSompo was implemented as a modular full-stack application with clear separat
 
 **Authentication Implementation.** Authentication follows a two-step flow. The first step verifies the email and password against bcrypt-hashed credentials. On success, a cryptographically random six-digit OTP is generated, stored with a five-minute expiry, and logged to the auth-service console. The second step accepts the OTP and, upon successful verification, issues a JWT access token (15-minute validity) and a refresh token (7-day validity). Tokens encode the user ID, email, and role, and are validated by middleware in each backend service. The refresh token endpoint allows obtaining new access tokens without re-authentication.
 
-**Runtime Implementation.** The bootstrap launcher is a Go program that serves as the single entrypoint for the entire application environment. It performs repository root detection, prerequisite validation, database state classification into one of seven possible states, migration and seed integrity verification, frontend dependency freshness checking via SHA-256 hash comparison, child process startup for all four backend services and the frontend, readiness polling against health endpoints, concurrent failure detection, post-readiness supervision, and coordinated shutdown with bounded force-kill and port release verification. The launcher is invoked through a thin batch file, `START_AGRISOMPO.bat`, which builds the launcher binary if needed before executing it.
+**Runtime Implementation.** The bootstrap launcher is a Go program that serves as the single entrypoint for the entire application environment. It performs repository root detection, prerequisite validation, database state classification into one of seven possible states, migration and seed integrity verification, frontend dependency freshness checking via SHA-256 hash comparison, child process startup for all four backend services and the frontend, readiness polling against health endpoints, concurrent failure detection, post-readiness supervision, and coordinated shutdown with bounded force-kill and port release verification. The launcher is invoked through a thin batch file, `START_AGRONEXUS.bat`, which builds the launcher binary if needed before executing it.
 
 ---
 
@@ -351,9 +351,9 @@ No SQLite CLI, database server, or manual configuration needed.
 ### One Command to Start
 
 ```powershell
-git clone --branch agrisompu-final-submission-v2 --single-branch https://github.com/ArunCS1005/AgriSompu.git
-cd AgriSompu
-.\START_AGRISOMPO.bat
+git clone --branch main --single-branch https://github.com/neeldj/AgroNexus.git
+cd AgroNexus
+.\START_AGRONEXUS.bat
 ```
 
 That is all. On a fresh clone the launcher will:
@@ -414,9 +414,9 @@ An additional 19 customer accounts (customer1@test.com through customer21@test.c
 
 ## ⚡ One-Command Runtime
 
-Before the bootstrap launcher existed, running AgriSompo meant opening multiple terminal windows to manually start each backend service, initialize the database, and launch the frontend separately. That workflow was replaced with a Go-based launcher that handles everything from database creation through coordinated shutdown.
+Before the bootstrap launcher existed, running AgroNexus meant opening multiple terminal windows to manually start each backend service, initialize the database, and launch the frontend separately. That workflow was replaced with a Go-based launcher that handles everything from database creation through coordinated shutdown.
 
-**`START_AGRISOMPO.bat`** is a thin batch entrypoint. It verifies Go and npm are on PATH, builds the launcher binary from `backend/launcher/` if it does not already exist, then hands control to the compiled binary.
+**`START_AGRONEXUS.bat`** is a thin batch entrypoint. It verifies Go and npm are on PATH, builds the launcher binary from `backend/launcher/` if it does not already exist, then hands control to the compiled binary.
 
 <details>
 <summary><strong>What happens after you run the batch file</strong></summary>
@@ -425,7 +425,7 @@ The launcher binary executes a startup lifecycle in sequence:
 
 1. **Repository root detection** — Walks up the working directory looking for `.git/` or `.env`.
 2. **Prerequisite validation** — Confirms `go`, `node`, and `npm` are available.
-3. **Readiness timeout** — Reads `AGRISOMPO_READINESS_TIMEOUT_SECONDS` from the environment (default 30s).
+3. **Readiness timeout** — Reads `AGRONEXUS_READINESS_TIMEOUT_SECONDS` from the environment (default 30s).
 4. **Database classification** — Opens the SQLite file and classifies it into one of seven states.
 5. **State action** — Fresh bootstrap, upgrade, integrity validation, legacy adoption, or refusal depending on the state.
 6. **Dependency freshness** — Checks whether `npm install` is needed by comparing a SHA-256 hash of `package-lock.json` against a stored marker.
@@ -451,7 +451,7 @@ The launcher binary executes a startup lifecycle in sequence:
 
 ## 🗄️ Database Bootstrap & Integrity
 
-AgriSompo uses SQLite for local persistence. Instead of running SQL scripts on every launch, the launcher first determines the database state and verifies the history it is about to trust.
+AgroNexus uses SQLite for local persistence. Instead of running SQL scripts on every launch, the launcher first determines the database state and verifies the history it is about to trust.
 
 ### Seven Database States
 
@@ -522,7 +522,7 @@ The frontend is probed by checking TCP connectivity on port 3000. The frontend b
 
 ### Cross-Platform Process Handling
 
-- **Windows**: A named Job Object (`AgriSompoLauncherJob`) with `KILL_ON_JOB_CLOSE` ensures the entire process tree terminates when the launcher exits. Children start with `CREATE_NEW_PROCESS_GROUP`.
+- **Windows**: A named Job Object (`AgroNexusLauncherJob`) with `KILL_ON_JOB_CLOSE` ensures the entire process tree terminates when the launcher exits. Children start with `CREATE_NEW_PROCESS_GROUP`.
 - **Unix / Linux**: Children start with `Setpgid: true` for independent process group management. Shutdown sends `Process.Kill()` to each child.
 
 ---
@@ -571,7 +571,7 @@ These are environment-specific measurements from the development validation work
 | Scenario | Time | Notes |
 |---|---|---|
 | Direct launcher (pre-warmed Go cache) | ~19s | Five services ready within 19 seconds |
-| One-click entrypoint (`START_AGRISOMPO.bat`) | ~42s | Clone-to-launch including launcher binary build |
+| One-click entrypoint (`START_AGRONEXUS.bat`) | ~42s | Clone-to-launch including launcher binary build |
 
 The ~23 second difference is the Go compilation step performed by the batch entrypoint before the launcher binary runs.
 
@@ -579,7 +579,7 @@ The ~23 second difference is the Go compilation step performed by the batch entr
 
 ## 📈 Results and Benefits
 
-The AgriSompo implementation produced several tangible outcomes relevant to agricultural insurance data management:
+The AgroNexus implementation produced several tangible outcomes relevant to agricultural insurance data management:
 
 **Unified Information Access.** Farmer profiles, land plot records, insurance policies, claim histories, and notification data are accessible through a single web interface rather than being distributed across separate systems or records. Role-appropriate portals ensure that each user group sees only the information and actions relevant to their responsibilities.
 
@@ -621,7 +621,7 @@ The AgriSompo implementation produced several tangible outcomes relevant to agri
 | Determining when each service is actually ready rather than just started | Health endpoint polling (GET /health) on each backend service with configurable timeout; TCP connectivity check for the frontend |
 | Detecting a child process failure that occurs before readiness polling begins | Monitor goroutine is started before readiness polling; concurrent channel multiplexing handles signal, child failure, and readiness events |
 | Ensuring all child processes are cleaned up when the launcher exits or a child fails | Coordinated shutdown kills all children, closes Windows Job Object, waits up to 10 seconds, then force-kills remaining processes and verifies port release |
-| Windows child process tree cleanup when a parent process terminates | Named Job Object (AgriSompoLauncherJob) with KILL_ON_JOB_CLOSE ensures the entire process tree terminates |
+| Windows child process tree cleanup when a parent process terminates | Named Job Object (AgroNexusLauncherJob) with KILL_ON_JOB_CLOSE ensures the entire process tree terminates |
 | GIS field visualization requiring polygon geometry rendering on a web map | Leaflet with react-leaflet renders GeoJSON polygon overlays on OpenStreetMap tiles, color-coded by crop type with popup information |
 | Integrating role-specific frontend workflows into a single codebase | React Router with role-guarded route components and separate page sets for customer, underwriter, and admin portals |
 
@@ -630,8 +630,8 @@ The AgriSompo implementation produced several tangible outcomes relevant to agri
 ## 🗂️ Project Structure
 
 ```
-AgriSompu/
-├── START_AGRISOMPO.bat      # One-click Windows entrypoint
+AgroNexus/
+├── START_AGRONEXUS.bat      # One-click Windows entrypoint
 ├── .env                     # Centralized configuration
 ├── backend/
 │   ├── launcher/            # Go bootstrap launcher (internal)
@@ -656,7 +656,7 @@ AgriSompu/
 
 ### Running Services Manually
 
-While `START_AGRISOMPO.bat` is the recommended startup path, individual services can be run directly for debugging:
+While `START_AGRONEXUS.bat` is the recommended startup path, individual services can be run directly for debugging:
 
 ```powershell
 # Each in its own terminal
@@ -670,7 +670,7 @@ cd frontend;                  npm run dev -- --host 127.0.0.1
 The launcher flags also work from the command line after the batch file:
 
 ```powershell
-.\START_AGRISOMPO.bat --reset
+.\START_AGRONEXUS.bat --reset
 ```
 
 ---
@@ -758,7 +758,7 @@ The following areas are identified as future work beyond the current prototype s
 
 ## 🏁 Conclusion
 
-AgriSompo demonstrates the integration of agricultural insurance workflows, role-based web interfaces, geospatial field visualization, dashboard analytics, and reporting capabilities within a single full-stack application platform. The project combines four independent Go backend services with a React and TypeScript frontend, using SQLite for local persistence and an automated bootstrap launcher for runtime orchestration.
+AgroNexus demonstrates the integration of agricultural insurance workflows, role-based web interfaces, geospatial field visualization, dashboard analytics, and reporting capabilities within a single full-stack application platform. The project combines four independent Go backend services with a React and TypeScript frontend, using SQLite for local persistence and an automated bootstrap launcher for runtime orchestration.
 
 The implementation covers the complete cycle of agricultural insurance data management: farmer and land plot records, policy creation and lifecycle management, claim submission and review, notification delivery, dashboard-level analytics with chart visualizations, and interactive geographic rendering of field boundaries on a map with filtering and export capabilities. Role-specific portals for customers, underwriters, and administrators ensure that each user group works with an interface appropriate to their responsibilities.
 
@@ -768,6 +768,6 @@ The platform provides a functionally complete prototype foundation for continued
 
 ---
 
-> AgriSompo — Agricultural Insurance GIS & Analytics Platform
+> AgroNexus — Agricultural Insurance GIS & Analytics Platform
 >
-> [https://github.com/ArunCS1005/AgriSompu](https://github.com/ArunCS1005/AgriSompu)
+> [https://github.com/neeldj/AgroNexus](https://github.com/neeldj/AgroNexus)

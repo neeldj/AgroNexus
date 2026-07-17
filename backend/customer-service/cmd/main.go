@@ -1,26 +1,41 @@
 package main
 
 import (
-	"log"
+	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
 
-	"github.com/agrisompo/customer-service/internal/config"
-	"github.com/agrisompo/customer-service/internal/handlers"
-	"github.com/agrisompo/customer-service/internal/services"
-	sharedConfig "github.com/agrisompo/shared/config"
-	"github.com/agrisompo/shared/middleware"
+	"github.com/agronexus/customer-service/internal/config"
+	"github.com/agronexus/customer-service/internal/handlers"
+	"github.com/agronexus/customer-service/internal/services"
+	sharedConfig "github.com/agronexus/shared/config"
+	"github.com/agronexus/shared/logging"
+	"github.com/agronexus/shared/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+	logging.InitLogger("customer-service")
+
 	if err := sharedConfig.LoadEnvFile(); err != nil {
-		log.Printf("Warning: Could not load .env file: %v", err)
+		slog.Warn("could not load .env file", "error", err)
 	}
 
-	db, err := config.NewDB("../../agri-insurance.db")
+	results := []sharedConfig.ValidationResult{}
+	results = append(results, *sharedConfig.ValidateRequired("DB_PATH", "customer-service"))
+	results = append(results, *sharedConfig.ValidatePort("CUSTOMER_SERVICE_PORT", "customer-service"))
+	sharedConfig.FailOnInvalid(results)
+
+	dbPath := sharedConfig.GetDbPath()
+
+	db, err := config.NewDB(dbPath)
 	if err != nil {
-		log.Fatal(err)
+		slog.Error("failed to initialize database", "error", err)
+		os.Exit(1)
 	}
+	defer config.CloseDB()
 
 	reportService := services.NewReportService(db)
 	policyService := services.NewPolicyService(db)
@@ -38,7 +53,11 @@ func main() {
 	farmerHandler := handlers.NewFarmerHandler(farmerService)
 	services.EnsureUploadDirectory()
 
-	jwtSecret := sharedConfig.GetEnv("JWT_SECRET", "agrisompo-platform-secret-key-minimum-256-bits-length-required")
+	jwtSecret, err := sharedConfig.GetJWTSecret()
+	if err != nil {
+		slog.Error("jwt secret required", "error", err)
+		os.Exit(1)
+	}
 
 	dh := HandlerDeps{
 		PolicyHandler:        policyHandler,
@@ -50,8 +69,22 @@ func main() {
 		ReportHandler:        reportHandler,
 	}
 
+	port := sharedConfig.GetEnv("CUSTOMER_SERVICE_PORT", "8004")
+	slog.Info("starting service", "port", port)
+
 	router := SetupRouter(jwtSecret, dh)
-	router.Run(":8004")
+
+	go func() {
+		if err := router.Run(":" + port); err != nil {
+			slog.Error("server error", "error", err)
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	slog.Info("shutting down")
 }
 
 type HandlerDeps struct {
@@ -67,6 +100,7 @@ type HandlerDeps struct {
 func SetupRouter(jwtSecret string, h HandlerDeps) *gin.Engine {
 	router := gin.Default()
 	router.Static("/reports", "./reports")
+
 	router.Use(cors.New(cors.Config{
 		AllowOriginFunc: func(origin string) bool {
 			return middleware.IsOriginAllowed(origin)
@@ -86,7 +120,12 @@ func SetupRouter(jwtSecret string, h HandlerDeps) *gin.Engine {
 		AllowCredentials: true,
 	}))
 
+	router.Use(middleware.CorrelationMiddleware())
+	router.Use(middleware.MetricsMiddleware())
+
 	router.GET("/health", h.DashboardHandler.Health)
+	router.GET("/ready", middleware.ReadyHandler(config.GetDB(), "customer-service"))
+	router.GET("/metrics", middleware.GetMetricsHandler())
 
 	customer := router.Group("/api/customer")
 	customer.Use(middleware.JWTMiddleware(jwtSecret))

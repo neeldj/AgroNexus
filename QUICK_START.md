@@ -1,4 +1,4 @@
-# AgriSompo Quick Start
+# AgroNexus Quick Start
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ No SQLite CLI, Nginx, or administrator privileges required.
 Run from the repository root:
 
 ```
-START_AGRISOMPO.bat
+START_AGRONEXUS.bat
 ```
 
 This single command:
@@ -53,7 +53,7 @@ Press **Ctrl+C** in the launcher terminal window. All services shut down cleanly
 To destroy the database and start fresh:
 
 ```
-START_AGRISOMPO.bat --reset
+START_AGRONEXUS.bat --reset
 ```
 
 **WARNING**: This permanently deletes `agri-insurance.db` and all its data.
@@ -63,7 +63,7 @@ START_AGRISOMPO.bat --reset
 If upgrading from a schema below migration 009:
 
 ```
-START_AGRISOMPO.bat --confirm-upgrade
+START_AGRONEXUS.bat --confirm-upgrade
 ```
 
 This confirms that you accept the coordinate data overwrite in migration 009.
@@ -73,5 +73,5 @@ This confirms that you accept the coordinate data overwrite in migration 009.
 If you have a database created by the old `init-database.ps1` script:
 
 ```
-START_AGRISOMPO.bat --adopt-legacy
+START_AGRONEXUS.bat --adopt-legacy
 ```

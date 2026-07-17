@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: backend/auth-service/Dockerfile
-    container_name: agrisompo-auth-service
+    container_name: agronexus-auth-service
     working_dir: /app/backend/auth-service
     environment:
       DB_PATH: /app/agri-insurance.db
@@ -18,7 +18,7 @@ services:
     build:
       context: .
       dockerfile: backend/customer-service/Dockerfile
-    container_name: agrisompo-customer-service
+    container_name: agronexus-customer-service
     working_dir: /app/backend/customer-service
     environment:
       DB_PATH: /app/agri-insurance.db
@@ -35,7 +35,7 @@ services:
     build:
       context: .
       dockerfile: backend/analytics-service/Dockerfile
-    container_name: agrisompo-analytics-service
+    container_name: agronexus-analytics-service
     working_dir: /app/backend/analytics-service
     environment:
       DB_PATH: /app/agri-insurance.db
@@ -50,7 +50,7 @@ services:
     build:
       context: .
       dockerfile: backend/gis-report-service/Dockerfile
-    container_name: agrisompo-gis-service
+    container_name: agronexus-gis-service
     working_dir: /app/backend/gis-report-service
     environment:
       DB_PATH: /app/agri-insurance.db
@@ -65,7 +65,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    container_name: agrisompo-frontend
+    container_name: agronexus-frontend
     environment:
       VITE_API_BASE_URL: http://localhost
     ports:
@@ -74,12 +74,20 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: agrisompo-nginx
+    container_name: agronexus-nginx
     ports:
-      - "80:80"
+      - "${NGINX_HTTP_PORT:-80}:${NGINX_HTTP_PORT:-80}"
+      - "${NGINX_HTTPS_PORT:-443}:${NGINX_HTTPS_PORT:-443}"
+    environment:
+      NGINX_HTTP_PORT: ${NGINX_HTTP_PORT:-80}
+      NGINX_HTTPS_PORT: ${NGINX_HTTPS_PORT:-443}
+      NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:-localhost}
+      SSL_CERTIFICATE_PATH: ${SSL_CERTIFICATE_PATH:-/etc/nginx/ssl/cert.pem}
+      SSL_CERTIFICATE_KEY_PATH: ${SSL_CERTIFICATE_KEY_PATH:-/etc/nginx/ssl/key.pem}
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
     depends_on:
       - auth-service
       - customer-service
@@ -87,3 +95,18 @@ services:
       - gis-service
       - frontend
     restart: unless-stopped
+    command: >
+      sh -c "
+        set -e;
+        rm -f /etc/nginx/conf.d/agronexus-https.conf /etc/nginx/conf.d/agronexus-http-redirect.conf;
+        if [ -f /etc/nginx/conf.d/agronexus-https.conf.template ] && [ -f \"$${SSL_CERTIFICATE_PATH:-/etc/nginx/ssl/cert.pem}\" ]; then
+          envsubst < /etc/nginx/conf.d/agronexus-https.conf.template > /etc/nginx/conf.d/agronexus-https.conf;
+          echo 'HTTPS config: /etc/nginx/conf.d/agronexus-https.conf';
+        fi;
+        if [ -f /etc/nginx/conf.d/agronexus-http-redirect.conf.template ] && [ -f \"$${SSL_CERTIFICATE_PATH:-/etc/nginx/ssl/cert.pem}\" ]; then
+          envsubst < /etc/nginx/conf.d/agronexus-http-redirect.conf.template > /etc/nginx/conf.d/agronexus-http-redirect.conf;
+          rm -f /etc/nginx/conf.d/agronexus.conf;
+          echo 'HTTP redirect: /etc/nginx/conf.d/agronexus-http-redirect.conf';
+        fi;
+        nginx -g 'daemon off;'
+      "

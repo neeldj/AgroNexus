@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/agrisompo/launcher/internal/bootstrap"
+	"github.com/agronexus/launcher/internal/bootstrap"
 	_ "github.com/mattn/go-sqlite3"
 )
 

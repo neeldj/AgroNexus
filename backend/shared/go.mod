@@ -1,4 +1,4 @@
-module github.com/agrisompo/shared
+module github.com/agronexus/shared
 
 go 1.25.0
 

@@ -85,7 +85,7 @@ export function CustomerLoginPage() {
           <Stack spacing={3}>
             <Box>
               <Typography variant="h4" component="h1">
-                AgriSompo
+                AgroNexus
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 1 }}>
                 Customer Portal - Agricultural Insurance

@@ -3,7 +3,7 @@ package services
 import (
 	"database/sql"
 
-	"github.com/agrisompo/customer-service/internal/models"
+	"github.com/agronexus/customer-service/internal/models"
 )
 
 type ReportService struct {

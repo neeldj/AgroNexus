@@ -2,24 +2,32 @@ package config
 
 import (
 	"database/sql"
-	"fmt"
 
-	_ "github.com/mattn/go-sqlite3"
+	sharedDB "github.com/agronexus/shared/database"
 )
 
-// GetDatabase returns a database connection
+var dbConn *sharedDB.Connection
+
 func GetDatabase(dbPath string) (*sql.DB, error) {
-	db, err := sql.Open("sqlite3", dbPath)
+	cfg := sharedDB.DefaultConfig(dbPath)
+	conn, err := sharedDB.NewConnection(cfg)
 	if err != nil {
-		return nil, fmt.Errorf("failed to open database: %w", err)
+		return nil, err
 	}
+	dbConn = conn
+	return conn.DB, nil
+}
 
-	fmt.Println(db)
-
-	// Test the connection
-	if err := db.Ping(); err != nil {
-		return nil, fmt.Errorf("failed to ping database: %w", err)
+func CloseDB() error {
+	if dbConn != nil {
+		return dbConn.Close()
 	}
+	return nil
+}
 
-	return db, nil
+func GetDB() *sql.DB {
+	if dbConn != nil {
+		return dbConn.DB
+	}
+	return nil
 }

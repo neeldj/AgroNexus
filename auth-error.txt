@@ -1,0 +1,51 @@
+2026/07/17 09:06:02 Starting Auth Service on port 8001
+2026/07/17 09:06:02 Attempting to connect to database at: E:\Tech Mahindra\AgriSompu\agri-insurance.db
+2026/07/17 09:06:02 SQLite journal mode: wal
+2026/07/17 09:06:02 Database connection established: E:\Tech Mahindra\AgriSompu\agri-insurance.db (Max connections: 10, WAL: true, SpatiaLite required: false)
+2026/07/17 09:14:45 📧 Login attempt - Email: admin@test.com
+2026/07/17 09:14:45 🔍 Authenticating user: admin@test.com
+2026/07/17 09:14:45 ✓ User found: admin@test.com (ID: 550e8400-e29b-41d4-a716-446655440000)
+2026/07/17 09:14:45 ✓ Password verified for: admin@test.com
+2026/07/17 09:14:45 ✓ Authentication successful for: admin@test.com
+2026/07/17 09:14:45 🔐 OTP for admin@test.com: 246856 (expires in 5 minutes)
+2026/07/17 09:14:45 TOKEN ERROR: <nil>
+2026/07/17 09:15:11 📧 Login attempt - Email: customer@test.com
+2026/07/17 09:15:11 🔍 Authenticating user: customer@test.com
+2026/07/17 09:15:11 ✓ User found: customer@test.com (ID: 770e8400-e29b-41d4-a716-446655440002)
+2026/07/17 09:15:12 ✓ Password verified for: customer@test.com
+2026/07/17 09:15:12 ✓ Authentication successful for: customer@test.com
+2026/07/17 09:15:12 🔐 OTP for customer@test.com: 576107 (expires in 5 minutes)
+2026/07/17 09:15:12 TOKEN ERROR: <nil>
+2026/07/17 09:15:47 📧 Login attempt - Email: admin@test.com
+2026/07/17 09:15:47 🔍 Authenticating user: admin@test.com
+2026/07/17 09:15:47 ✓ User found: admin@test.com (ID: 550e8400-e29b-41d4-a716-446655440000)
+2026/07/17 09:15:47 ✓ Password verified for: admin@test.com
+2026/07/17 09:15:47 ✓ Authentication successful for: admin@test.com
+2026/07/17 09:15:47 🔐 OTP for admin@test.com: 615927 (expires in 5 minutes)
+2026/07/17 09:15:47 TOKEN ERROR: <nil>
+2026/07/17 09:16:17 📧 Login attempt - Email: admin@test.com
+2026/07/17 09:16:17 🔍 Authenticating user: admin@test.com
+2026/07/17 09:16:17 ✓ User found: admin@test.com (ID: 550e8400-e29b-41d4-a716-446655440000)
+2026/07/17 09:16:17 ✓ Password verified for: admin@test.com
+2026/07/17 09:16:17 ✓ Authentication successful for: admin@test.com
+2026/07/17 09:16:17 🔐 OTP for admin@test.com: 440605 (expires in 5 minutes)
+2026/07/17 09:16:17 TOKEN ERROR: <nil>
+2026/07/17 09:16:37 📧 Login attempt - Email: admin@test.com
+2026/07/17 09:16:37 🔍 Authenticating user: admin@test.com
+2026/07/17 09:16:37 ✓ User found: admin@test.com (ID: 550e8400-e29b-41d4-a716-446655440000)
+2026/07/17 09:16:37 ✓ Password verified for: admin@test.com
+2026/07/17 09:16:37 ✓ Authentication successful for: admin@test.com
+2026/07/17 09:16:37 🔐 OTP for admin@test.com: 221080 (expires in 5 minutes)
+2026/07/17 09:16:37 TOKEN ERROR: <nil>
+2026/07/17 09:17:13 📧 Login attempt - Email: underwriter@test.com
+2026/07/17 09:17:13 🔍 Authenticating user: underwriter@test.com
+2026/07/17 09:17:13 ✓ User found: underwriter@test.com (ID: 660e8400-e29b-41d4-a716-446655440001)
+2026/07/17 09:17:13 ❌ Password verification failed for: underwriter@test.com
+2026/07/17 09:17:13 ❌ Authentication failed: invalid email or password
+2026/07/17 09:17:24 📧 Login attempt - Email: admin@test.com
+2026/07/17 09:17:24 🔍 Authenticating user: admin@test.com
+2026/07/17 09:17:24 ✓ User found: admin@test.com (ID: 550e8400-e29b-41d4-a716-446655440000)
+2026/07/17 09:17:24 ✓ Password verified for: admin@test.com
+2026/07/17 09:17:24 ✓ Authentication successful for: admin@test.com
+2026/07/17 09:17:24 🔐 OTP for admin@test.com: 403072 (expires in 5 minutes)
+2026/07/17 09:17:24 TOKEN ERROR: <nil>

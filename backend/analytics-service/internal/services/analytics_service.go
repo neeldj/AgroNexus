@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/agrisompo/analytics-service/internal/models"
+	"github.com/agronexus/analytics-service/internal/models"
 )
 
 // AnalyticsService handles policy analytics operations

@@ -66,7 +66,7 @@ export default function LandingPage() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                AgriSompo
+                AgroNexus
               </Typography>
               <Typography variant="h5" color="text.secondary" sx={{ maxWidth: 600, mx: "auto", color: "#94a3b8" }}>
                 Select your portal to access the agricultural insurance GIS reporting platform.

@@ -1,0 +1,19 @@
+# ------------------------------------------------------------------
+# HTTP → HTTPS redirect — PRODUCTION ONLY
+#
+# Replace agronexus.conf with this file to enable strict HTTPS-only
+# mode. All HTTP traffic receives a permanent redirect (301) to the
+# HTTPS counterpart.
+#
+# Environment variables (substituted by envsubst or start-nginx.ps1):
+#   NGINX_HTTP_PORT   — default 80
+#   NGINX_SERVER_NAME — default localhost
+# ------------------------------------------------------------------
+
+server {
+    listen ${NGINX_HTTP_PORT};
+    server_name ${NGINX_SERVER_NAME};
+
+    # Redirect all HTTP to HTTPS
+    return 301 https://$host$request_uri;
+}

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	launcherdb "github.com/agrisompo/launcher/internal/database"
+	launcherdb "github.com/agronexus/launcher/internal/database"
 )
 
 type Runner struct {

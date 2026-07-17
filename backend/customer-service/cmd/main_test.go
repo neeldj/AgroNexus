@@ -13,7 +13,7 @@ const testJWTSecret = "test-secret-key-for-customer-service-test"
 func generateValidToken() string {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": "usr-test-001",
-		"email":   "test@agrisompo.com",
+		"email":   "test@agronexus.com",
 		"role":    "farmer",
 	})
 	s, _ := token.SignedString([]byte(testJWTSecret))

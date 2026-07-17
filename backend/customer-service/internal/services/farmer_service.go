@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/agrisompo/customer-service/internal/models"
+	"github.com/agronexus/customer-service/internal/models"
 )
 
 type FarmerService struct {

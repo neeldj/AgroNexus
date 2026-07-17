@@ -119,7 +119,7 @@ EVIDENCE: `backend/auth-service/internal/handlers/auth_handler.go:Logout` (This 
 
 SIGNING_ALGORITHM: HS256
 SIGNING_KEY_SOURCE: `as.jwtSecret` (from `JWT_SECRET` in environment/`.env`)
-DEFAULT_KEY_BEHAVIOR: Hardcoded fallback `"agrisompo-platform-secret-key-minimum-256-bits-length-required"` in `config.go`
+DEFAULT_KEY_BEHAVIOR: Hardcoded fallback `"agronexus-platform-secret-key-minimum-256-bits-length-required"` in `config.go`
 KEY_STRENGTH_ASSUMPTIONS: Relies on length/entropy of the secret key string.
 CLAIMS_TYPE: `jwt.MapClaims`
 SUBJECT: NOT VERIFIED (No "sub" claim exists)

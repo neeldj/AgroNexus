@@ -2,7 +2,7 @@
 
 REPOSITORY_ROOT: `E:\Tech Mahindra\AgriSompu`
 
-GO_MODULES: `backend/analytics-service/go.mod` (`github.com/agrisompo/analytics-service`); `backend/auth-service/go.mod` (`github.com/agrisompo/auth-service`); `backend/customer-service/go.mod` (`github.com/agrisompo/customer-service`); `backend/gis-report-service/go.mod` (`github.com/agrisompo/gis-report-service`); `backend/shared/go.mod` (`github.com/agrisompo/shared`).
+GO_MODULES: `backend/analytics-service/go.mod` (`github.com/agronexus/analytics-service`); `backend/auth-service/go.mod` (`github.com/agronexus/auth-service`); `backend/customer-service/go.mod` (`github.com/agronexus/customer-service`); `backend/gis-report-service/go.mod` (`github.com/agronexus/gis-report-service`); `backend/shared/go.mod` (`github.com/agronexus/shared`).
 
 BACKEND_EXECUTABLES: `backend/analytics-service/cmd/main.go`; `backend/auth-service/cmd/main.go`; `backend/customer-service/cmd/main.go`; `backend/gis-report-service/cmd/main.go`. `backend/auth-service/generate_hash.go` is also `package main` but is a password-hash printing utility, not referenced by a Dockerfile or Compose service. `backend/analytics-service/analytics-service.exe` is a built executable artifact.
 
@@ -70,4 +70,4 @@ Frontend inspection was limited to API consumers: `frontend/src/services/apiClie
 | docker-compose.yml | INFRASTRUCTURE | builds/runs four backend containers, frontend, Nginx; shared DB mount | `auth-service`, `customer-service`, `analytics-service`, `gis-service` | deployment topology |
 | nginx/nginx.conf; nginx/conf.d/agrisompo.conf | INFRASTRUCTURE | reverse proxy/upstream routing | upstream and `location` blocks | HTTP ingress |
 | init-database.ps1; start-services.ps1; nginx/start-nginx.ps1; nginx/stop-nginx.ps1 | INFRASTRUCTURE | database/service/proxy operational scripts | PowerShell scripts | local operations |
-| README.md; README-docker.md; SETUP.md; # AgriSompo.md; CLAUDE.md; nginx/README.md | DOCUMENTATION | project and deployment documentation | N/A | contextual only |
+| README.md; README-docker.md; SETUP.md; # AgroNexus.md; CLAUDE.md; nginx/README.md | DOCUMENTATION | project and deployment documentation | N/A | contextual only |

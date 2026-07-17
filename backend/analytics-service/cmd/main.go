@@ -1,50 +1,80 @@
 package main
 
 import (
-	"log"
+	"log/slog"
 	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
 
-	"github.com/agrisompo/analytics-service/internal/config"
-	"github.com/agrisompo/analytics-service/internal/handlers"
-	"github.com/agrisompo/analytics-service/internal/services"
-	sharedConfig "github.com/agrisompo/shared/config"
-	"github.com/agrisompo/shared/middleware"
+	"github.com/agronexus/analytics-service/internal/config"
+	"github.com/agronexus/analytics-service/internal/handlers"
+	"github.com/agronexus/analytics-service/internal/services"
+	sharedConfig "github.com/agronexus/shared/config"
+	"github.com/agronexus/shared/logging"
+	"github.com/agronexus/shared/middleware"
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+	logging.InitLogger("analytics-service")
+
 	if err := sharedConfig.LoadEnvFile(); err != nil {
-		log.Printf("Warning: Could not load .env file: %v", err)
+		slog.Warn("could not load .env file", "error", err)
 	}
+
+	results := []sharedConfig.ValidationResult{}
+	results = append(results, *sharedConfig.ValidateRequired("DB_PATH", "analytics-service"))
+	results = append(results, *sharedConfig.ValidatePort("ANALYTICS_SERVICE_PORT", "analytics-service"))
+	sharedConfig.FailOnInvalid(results)
 
 	dbPath := sharedConfig.GetDbPath()
 
 	db, err := config.GetDatabase(dbPath)
 	if err != nil {
-		log.Fatalf("Failed to initialize database: %v", err)
+		slog.Error("failed to initialize database", "error", err)
+		os.Exit(1)
 	}
-	defer db.Close()
+	defer config.CloseDB()
 
 	analyticsService := services.NewAnalyticsService(db)
 	analyticsHandler := handlers.NewAnalyticsHandler(analyticsService)
 
-	jwtSecret := sharedConfig.GetEnv("JWT_SECRET", "agrisompo-platform-secret-key-minimum-256-bits-length-required")
+	jwtSecret, err := sharedConfig.GetJWTSecret()
+	if err != nil {
+		slog.Error("jwt secret required", "error", err)
+		os.Exit(1)
+	}
 	router := SetupRouter(jwtSecret, analyticsHandler)
 
 	port := sharedConfig.GetEnv("ANALYTICS_SERVICE_PORT", "8082")
 
-	log.Printf("Analytics service starting on port %s\n", port)
-	if err := router.Run(":" + port); err != nil && err != http.ErrServerClosed {
-		log.Fatalf("Failed to start server: %v", err)
-	}
+	slog.Info("starting service", "port", port)
+
+	go func() {
+		if err := router.Run(":" + port); err != nil && err != http.ErrServerClosed {
+			slog.Error("failed to start server", "error", err)
+			os.Exit(1)
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	slog.Info("shutting down")
 }
 
 func SetupRouter(jwtSecret string, analyticsHandler *handlers.AnalyticsHandler) *gin.Engine {
 	router := gin.Default()
 
 	router.Use(corsMiddleware())
+	router.Use(middleware.CorrelationMiddleware())
+	router.Use(middleware.MetricsMiddleware())
 
 	router.GET("/health", analyticsHandler.Health)
+	router.GET("/ready", middleware.ReadyHandler(config.GetDB(), "analytics-service"))
+	router.GET("/metrics", middleware.GetMetricsHandler())
 
 	apiGroup := router.Group("/api")
 	apiGroup.Use(middleware.JWTMiddleware(jwtSecret))

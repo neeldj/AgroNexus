@@ -562,7 +562,7 @@ The TypeScript `FieldData` interface declares `survey_number: string` at `fronte
 |---|---|---|---|
 | Login success | receives `LoginResponse` (message, otp_sent) | POST /api/auth/login returns `LoginResponse` | CONSISTENT |
 | OTP verify | receives `TokenPair` (access_token, refresh_token, token_type, expires_in) | POST /api/auth/verify-otp returns `OTPVerifyResponse`/`TokenPair` | CONSISTENT |
-| Save tokens | `saveTokens()` stores in localStorage (`agrisompo.access_token`, `agrisompo.refresh_token`) | N/A (client-side) | CONSISTENT |
+| Save tokens | `saveTokens()` stores in localStorage (`agronexus.access_token`, `agronexus.refresh_token`) | N/A (client-side) | CONSISTENT |
 | API call auth | `getAccessToken()` → `Authorization: Bearer <token>` header | JWT middleware extracts `Bearer ` prefix, validates token | CONSISTENT |
 | Token refresh | `apiClient.ts` interceptor: 401 → POST `/refresh` with `{refresh_token}` | POST /api/auth/refresh returns new `TokenPair` | CONSISTENT |
 | Logout | `apiClient.post('/logout')` with Bearer token | POST /api/auth/logout (JWT protected) invalidates session | CONSISTENT |
@@ -1047,7 +1047,7 @@ Flow: **CONTRACT CONSISTENT**
 | Service | `auth_service.go:VerifyOTP` | OTP check (SELECT + UPDATE) |
 | Token generation | `auth_service.go:GenerateTokenPair` | Access JWT + refresh token |
 | Handler response | `auth_handler.go:110` | `TokenPair` (access_token, refresh_token, token_type, expires_in) |
-| Frontend storage | `tokenManager.ts:saveTokens()` | localStorage `agrisompo.access_token` + `agrisompo.refresh_token` |
+| Frontend storage | `tokenManager.ts:saveTokens()` | localStorage `agronexus.access_token` + `agronexus.refresh_token` |
 
 Flow: **CONTRACT CONSISTENT**
 

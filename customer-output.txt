@@ -1,0 +1,68 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /reports/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (3 handlers)
+[GIN-debug] HEAD   /reports/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (3 handlers)
+[GIN-debug] GET    /health                   --> github.com/agronexus/customer-service/internal/handlers.(*DashboardHandler).Health-fm (4 handlers)
+[GIN-debug] GET    /api/customer/farmers/:id --> github.com/agronexus/customer-service/internal/handlers.(*FarmerHandler).GetProfile-fm (5 handlers)
+[GIN-debug] GET    /api/customer/reports     --> github.com/agronexus/customer-service/internal/handlers.(*ReportHandler).GetReports-fm (5 handlers)
+[GIN-debug] POST   /api/customer/claims/:id/documents --> github.com/agronexus/customer-service/internal/handlers.(*ClaimDocumentHandler).UploadDocument-fm (5 handlers)
+[GIN-debug] GET    /api/customer/notifications/unread-count --> github.com/agronexus/customer-service/internal/handlers.(*NotificationHandler).GetUnreadCount-fm (5 handlers)
+[GIN-debug] GET    /api/customer/claims/:id/documents --> github.com/agronexus/customer-service/internal/handlers.(*ClaimDocumentHandler).GetDocuments-fm (5 handlers)
+[GIN-debug] GET    /api/customer/dashboard   --> github.com/agronexus/customer-service/internal/handlers.(*DashboardHandler).GetDashboard-fm (5 handlers)
+[GIN-debug] GET    /api/customer/notifications --> github.com/agronexus/customer-service/internal/handlers.(*NotificationHandler).GetNotifications-fm (5 handlers)
+[GIN-debug] GET    /api/customer/claims      --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).GetClaims-fm (5 handlers)
+[GIN-debug] GET    /api/customer/claims/:id  --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).GetClaim-fm (5 handlers)
+[GIN-debug] POST   /api/customer/claims      --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).CreateClaim-fm (5 handlers)
+[GIN-debug] GET    /api/customer/farmers/:id/plots --> github.com/agronexus/customer-service/internal/handlers.(*FarmerHandler).GetLandPlots-fm (5 handlers)
+[GIN-debug] POST   /api/customer/farmers/profile-update --> github.com/agronexus/customer-service/internal/handlers.(*FarmerHandler).UpdateProfileRequest-fm (5 handlers)
+[GIN-debug] GET    /api/customer/policies    --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetPolicies-fm (5 handlers)
+[GIN-debug] GET    /api/customer/policies/:id --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetPolicy-fm (5 handlers)
+[GIN-debug] POST   /api/customer/policies/:id/change-request --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).CreateChangeRequest-fm (5 handlers)
+[GIN-debug] POST   /api/customer/policies/:id/cancel-request --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).CreateCancellationRequest-fm (5 handlers)
+[GIN-debug] PUT    /api/customer/claims/:id/withdraw --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).WithdrawClaim-fm (5 handlers)
+[GIN-debug] PUT    /api/customer/notifications/:id/read --> github.com/agronexus/customer-service/internal/handlers.(*NotificationHandler).MarkAsRead-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/policies --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetAllPolicies-fm (5 handlers)
+[GIN-debug] POST   /api/underwriter/policies --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).CreatePolicy-fm (5 handlers)
+[GIN-debug] PUT    /api/underwriter/policies/:id --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).UpdatePolicy-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/policies/:id --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetPolicy-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/claims   --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).GetAllClaims-fm (5 handlers)
+[GIN-debug] PUT    /api/underwriter/claims/:id/status --> github.com/agronexus/customer-service/internal/handlers.(*ClaimHandler).UpdateClaimStatus-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/farmers  --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetAllFarmers-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/farmers/:id/plots --> github.com/agronexus/customer-service/internal/handlers.(*PolicyHandler).GetPlotsByFarmer-fm (5 handlers)
+[GIN-debug] GET    /api/underwriter/dashboard --> github.com/agronexus/customer-service/internal/handlers.(*DashboardHandler).GetDashboard-fm (5 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8004
+[GIN] 2026/07/17 - 09:14:33 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:14:45 | 200 |   8.68ms |       127.0.0.1 | GET      "/api/customer/dashboard"
+[GIN] 2026/07/17 - 09:14:45 | 404 |       0s |       127.0.0.1 | GET      "/api/customer/policies"
+[GIN] 2026/07/17 - 09:14:45 | 404 |       0s |       127.0.0.1 | GET      "/api/customer/claims"
+[GIN] 2026/07/17 - 09:14:45 | 404 |       0s |       127.0.0.1 | GET      "/api/customer/notifications"
+[GIN] 2026/07/17 - 09:14:45 | 404 |       0s |       127.0.0.1 | GET      "/api/customer/reports"
+[GIN] 2026/07/17 - 09:15:12 | 200 |  508.4µs |       127.0.0.1 | GET      "/api/customer/dashboard"
+[GIN] 2026/07/17 - 09:15:12 | 200 |   1.03ms |       127.0.0.1 | GET      "/api/customer/policies?farmerId=770e8400-e29b-41d4-a716-446655440002"
+[GIN] 2026/07/17 - 09:15:12 | 200 |  507.8µs |       127.0.0.1 | GET      "/api/customer/claims?farmerId=770e8400-e29b-41d4-a716-446655440002"
+[GIN] 2026/07/17 - 09:15:12 | 200 |  505.6µs |       127.0.0.1 | GET      "/api/customer/notifications?farmerId=770e8400-e29b-41d4-a716-446655440002"
+[GIN] 2026/07/17 - 09:15:12 | 200 |    1.6ms |       127.0.0.1 | GET      "/api/underwriter/policies"
+[GIN] 2026/07/17 - 09:15:12 | 200 |       0s |       127.0.0.1 | GET      "/api/underwriter/claims"
+[GIN] 2026/07/17 - 09:15:12 | 200 |       0s |       127.0.0.1 | GET      "/api/underwriter/farmers"
+[GIN] 2026/07/17 - 09:15:12 | 200 |       0s |       127.0.0.1 | GET      "/api/underwriter/dashboard"
+[GIN] 2026/07/17 - 09:17:13 | 401 |       0s |       127.0.0.1 | GET      "/api/underwriter/policies"
+[GIN] 2026/07/17 - 09:17:13 | 401 |       0s |       127.0.0.1 | GET      "/api/underwriter/farmers"
+[GIN] 2026/07/17 - 09:17:13 | 401 |       0s |       127.0.0.1 | GET      "/api/underwriter/claims"
+[GIN] 2026/07/17 - 09:17:24 | 200 |   1.14ms |       127.0.0.1 | GET      "/api/underwriter/policies"
+[GIN] 2026/07/17 - 09:17:24 | 200 |       0s |       127.0.0.1 | GET      "/api/underwriter/farmers"
+[GIN] 2026/07/17 - 09:17:24 | 200 |   1.31ms |       127.0.0.1 | GET      "/api/underwriter/claims"
+[GIN] 2026/07/17 - 09:21:27 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:21:57 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:23:34 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:24:12 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:24:15 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:15 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:25 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:28 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:27:02 | 200 |       0s |       127.0.0.1 | GET      "/health"

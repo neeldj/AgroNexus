@@ -1,7 +1,7 @@
 import type { AuthState, AuthUser, TokenPair } from '../types/auth.types';
 
-const ACCESS_TOKEN_KEY = 'agrisompo.access_token';
-const REFRESH_TOKEN_KEY = 'agrisompo.refresh_token';
+const ACCESS_TOKEN_KEY = 'agronexus.access_token';
+const REFRESH_TOKEN_KEY = 'agronexus.refresh_token';
 
 export function saveTokens(tokens: TokenPair) {
   localStorage.setItem(ACCESS_TOKEN_KEY, tokens.access_token);

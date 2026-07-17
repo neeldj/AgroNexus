@@ -58,7 +58,7 @@ Surgical implementation completed 2026-07-13. All source changes are limited to 
 - `backend/auth-service/cmd/main.go` — Extracted SetupRouter(cfg), replaced internal middleware with shared middleware
 - `backend/analytics-service/cmd/main.go` — Extracted SetupRouter(jwtSecret, handler), created /api route group with shared JWT middleware, restructured 5 API routes under group
 - `backend/customer-service/cmd/main.go` — Extracted SetupRouter(jwtSecret, HandlerDeps), added shared JWT middleware to /api/customer and /api/underwriter groups, added shared module import and env loading
-- `backend/customer-service/go.mod` — Added github.com/agrisompo/shared dependency with replace directive
+- `backend/customer-service/go.mod` — Added github.com/agronexus/shared dependency with replace directive
 - `backend/gis-report-service/cmd/main.go` — Extracted SetupRouter(jwtSecret, gisHandler, reportHandler), created /api route group with shared JWT middleware, restructured 7 API routes under group
 - `backend/analytics-service/go.mod` — go mod tidy added golang-jwt as direct dependency (used by test)
 - `backend/gis-report-service/go.mod` — go mod tidy added golang-jwt as direct dependency (used by test)
@@ -114,7 +114,7 @@ Post-Human-acceptance validation result: PASS_ACCEPTANCE_CLOSURE_ELIGIBLE
 - shared/go.mod: added github.com/golang-jwt/jwt/v5 and github.com/gin-gonic/gin as direct dependencies
 - analytics-service/go.mod: added github.com/golang-jwt/jwt/v5 as direct dependency (REQUIRED_FOR_CURRENT_P0_001_TEST_SUITE — compilation requirement from test file's generateValidToken() function)
 - gis-report-service/go.mod: added github.com/golang-jwt/jwt/v5 as direct dependency (REQUIRED_FOR_CURRENT_P0_001_TEST_SUITE — same pattern)
-- customer-service/go.mod: added github.com/agrisompo/shared dependency with replace directive; also gained jwt/v5 as direct dependency from go mod tidy (test file directly imports jwt/v5)
+- customer-service/go.mod: added github.com/agronexus/shared dependency with replace directive; also gained jwt/v5 as direct dependency from go mod tidy (test file directly imports jwt/v5)
 - All go.sum files updated accordingly
 - No unrelated dependency churn observed
 

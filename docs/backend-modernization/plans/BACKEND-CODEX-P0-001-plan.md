@@ -41,26 +41,26 @@ This is a modernization implementation discovery only. The frozen task definitio
 
 | SERVICE_NAME | SERVICE_ROOT | GO_MODULE | MAIN_ENTRYPOINT | ROUTER_LIBRARY | ROUTER_CREATION | HTTP_START | IMPORTS_SHARED |
 |---|---|---|---|---|---|---|---|
-| auth-service | backend/auth-service/ | github.com/agrisompo/auth-service | cmd/main.go | Gin | gin.Default() | http.Server + ListenAndServe (goroutine with signal) | YES (config, database) |
-| analytics-service | backend/analytics-service/ | github.com/agrisompo/analytics-service | cmd/main.go | Gin | gin.Default() | router.Run | YES (config only) |
-| customer-service | backend/customer-service/ | github.com/agrisompo/customer-service | cmd/main.go | Gin | gin.Default() | router.Run | NO (standalone) |
-| gis-report-service | backend/gis-report-service/ | github.com/agrisompo/gis-report-service | cmd/main.go | Gin | gin.Default() | router.Run | YES (config only) |
+| auth-service | backend/auth-service/ | github.com/agronexus/auth-service | cmd/main.go | Gin | gin.Default() | http.Server + ListenAndServe (goroutine with signal) | YES (config, database) |
+| analytics-service | backend/analytics-service/ | github.com/agronexus/analytics-service | cmd/main.go | Gin | gin.Default() | router.Run | YES (config only) |
+| customer-service | backend/customer-service/ | github.com/agronexus/customer-service | cmd/main.go | Gin | gin.Default() | router.Run | NO (standalone) |
+| gis-report-service | backend/gis-report-service/ | github.com/agronexus/gis-report-service | cmd/main.go | Gin | gin.Default() | router.Run | YES (config only) |
 
 ### Module topology
 
 - **go.work**: NOT PRESENT (no workspace file found at any level)
 - **5 separate Go modules**:
-  - `github.com/agrisompo/shared` — config/env + database (no JWT dependencies)
-  - `github.com/agrisompo/auth-service` — depends on shared via `replace github.com/agrisompo/shared => ../shared`
-  - `github.com/agrisompo/analytics-service` — depends on shared via `replace`
-  - `github.com/agrisompo/gis-report-service` — depends on shared via `replace`
-  - `github.com/agrisompo/customer-service` — NO dependency on shared (standalone)
+  - `github.com/agronexus/shared` — config/env + database (no JWT dependencies)
+  - `github.com/agronexus/auth-service` — depends on shared via `replace github.com/agronexus/shared => ../shared`
+  - `github.com/agronexus/analytics-service` — depends on shared via `replace`
+  - `github.com/agronexus/gis-report-service` — depends on shared via `replace`
+  - `github.com/agronexus/customer-service` — NO dependency on shared (standalone)
 - **Local package imports**: All services use `replace` directives for shared
 - **Internal package boundary**: Each service has `internal/` packages that cannot be imported cross-module by Go toolchain rules
 
 ### Critical finding: customer-service isolation
 
-`backend/customer-service/go.mod` does not require `github.com/agrisompo/shared`. The service opens its own database with a hardcoded relative path `../../agri-insurance.db`. It has no dependency on shared packages. This means:
+`backend/customer-service/go.mod` does not require `github.com/agronexus/shared`. The service opens its own database with a hardcoded relative path `../../agri-insurance.db`. It has no dependency on shared packages. This means:
 - A middleware package placed in `backend/shared/middleware/` is NOT automatically importable by customer-service
 - Customer-service must either: (a) add the shared dependency, or (b) duplicate middleware locally
 - Option (a) is viable: shared currently depends only on sqlite3 + testify; adding JWT dependency makes it importable by customer-service with a `replace` directive
@@ -86,7 +86,7 @@ This is a modernization implementation discovery only. The frozen task definitio
 | Library | `github.com/golang-jwt/jwt/v5` | `auth-service/go.mod:8` |
 | Signing method | HS256 (`jwt.SigningMethodHS256`) | `auth_service.go:187` |
 | Signing secret source | `JWT_SECRET` environment variable | `config/config.go:25` |
-| Fallback secret | `"agrisompo-platform-secret-key-minimum-256-bits-length-required"` | `config/config.go:25` |
+| Fallback secret | `"agronexus-platform-secret-key-minimum-256-bits-length-required"` | `config/config.go:25` |
 | Claims type | `jwt.MapClaims` (untyped) | `auth_service.go:179` |
 | Claims written | `user_id`, `email`, `role`, `exp`, `iat` | `auth_service.go:180-184` |
 | Expiration | `time.Now().Add(15 * time.Minute).Unix()` | `auth_service.go:183` |
@@ -232,7 +232,7 @@ Within the 40 protected target routes:
 
 | ID | DISCOVERY | SOURCE_EVIDENCE | IMPACT |
 |---|---|---|---|
-| DISCOVERY-P0-001-01 | customer-service does NOT import shared module | `customer-service/go.mod` has no `require github.com/agrisompo/shared` | Shared middleware in `github.com/agrisompo/shared/middleware` requires either: (a) adding shared dependency to customer-service, or (b) duplicating middleware |
+| DISCOVERY-P0-001-01 | customer-service does NOT import shared module | `customer-service/go.mod` has no `require github.com/agronexus/shared` | Shared middleware in `github.com/agronexus/shared/middleware` requires either: (a) adding shared dependency to customer-service, or (b) duplicating middleware |
 | DISCOVERY-P0-001-02 | customer-service static routes (/reports/*filepath) are registered BEFORE CORS middleware | `customer-service/cmd/main.go:22` `router.Static` before `router.Use(cors.New(...))` on line 23 | Static routes do not pass through CORS middleware — they are effectively PUBLIC and cannot easily be grouped for middleware attachment |
 | DISCOVERY-P0-001-03 | auth-service uses gin.Recovery() and gin.Logger() explicitly AFTER CORS | `auth-service/cmd/main.go:46-49` | Middleware order is: CORS → Logger → Recovery → (group: JWTMiddleware). Custom middleware applied per-group |
 | DISCOVERY-P0-001-04 | analytics-service and gis-report-service have NO route groups — all routes at root level | Both cmd/main.go files register routes via `router.GET(...)` | Group-level middleware attachment is not possible without restructuring routes into groups |
@@ -290,9 +290,9 @@ Within the 40 protected target routes:
 
 | OPTION | IMPORT_PATH | GO_MODULE | COMPATIBILITY | INTERNAL_RULE | CYCLE_RISK | CANONICAL_CRITERION |
 |---|---|---|---|---|---|---|
-| A: shared/middleware | github.com/agrisompo/shared/middleware | existing shared | 3/4 services (not customer) | No issues (shared has no internal packages) | NONE | SATISFIES "shared/ module" |
-| B: New shared-middleware module | github.com/agrisompo/shared-middleware | new module | 4/4 | No issues | NONE | Meets "shared" but adds module complexity |
-| C: Keep in auth-service/internal/middleware | github.com/agrisompo/auth-service/internal/middleware | auth-service | 1/4 (auth only) | BLOCKED by Go internal rule | NONE | FAILS — not shared |
+| A: shared/middleware | github.com/agronexus/shared/middleware | existing shared | 3/4 services (not customer) | No issues (shared has no internal packages) | NONE | SATISFIES "shared/ module" |
+| B: New shared-middleware module | github.com/agronexus/shared-middleware | new module | 4/4 | No issues | NONE | Meets "shared" but adds module complexity |
+| C: Keep in auth-service/internal/middleware | github.com/agronexus/auth-service/internal/middleware | auth-service | 1/4 (auth only) | BLOCKED by Go internal rule | NONE | FAILS — not shared |
 | D: Duplicate per service | local per service | each service | 4/4 | No issues | NONE | FAILS — not shared |
 
 ### Critical constraint: JWTMiddleware dependency on AuthService
@@ -319,13 +319,13 @@ Two viable approaches for shared middleware:
 
 ### RECOMMENDATION
 
-**RECOMMENDED_SHARED_MIDDLEWARE_LOCATION:** `backend/shared/middleware/jwt_middleware.go` under package `github.com/agrisompo/shared/middleware` (APPROACH 1)
+**RECOMMENDED_SHARED_MIDDLEWARE_LOCATION:** `backend/shared/middleware/jwt_middleware.go` under package `github.com/agronexus/shared/middleware` (APPROACH 1)
 
 **RECOMMENDATION_REASON:** Satisfies canonical "shared/ module" criterion; minimal architectural footprint; every service passes the same JWT secret; token validation is self-contained.
 
 **EXPECTED_PACKAGE_NAME:** `middleware`
 
-**EXPECTED_IMPORT_PATH:** `github.com/agrisompo/shared/middleware`
+**EXPECTED_IMPORT_PATH:** `github.com/agronexus/shared/middleware`
 
 **FILES_EXPECTED_TO_IMPORT_PACKAGE:**
 - `backend/auth-service/cmd/main.go`
@@ -374,7 +374,7 @@ P0-001 must **not** intentionally add P1-002 hardening such as:
 ### Customer-service dependency addition
 
 To use the shared middleware, customer-service needs:
-- `go.mod` addition: `require github.com/agrisompo/shared v0.0.0` + `replace github.com/agrisompo/shared => ../shared`
+- `go.mod` addition: `require github.com/agronexus/shared v0.0.0` + `replace github.com/agronexus/shared => ../shared`
 - This is a one-line addition; no other source changes needed in customer-service beyond the import
 
 ---
@@ -392,7 +392,7 @@ To use the shared middleware, customer-service needs:
 | Direct fetch (Dashboard) | `Dashboard.tsx:78,83` | `http://localhost:8082/api/dashboard`, `http://localhost:8083/api/fields` | **UNKNOWN** | N/A | MEDIUM — hardcoded direct service URLs bypass Nginx proxy |
 
 ### Token storage
-- Location: `localStorage` keys `agrisompo.access_token`, `agrisompo.refresh_token`
+- Location: `localStorage` keys `agronexus.access_token`, `agronexus.refresh_token`
 - Access: `getAccessToken()` and `getRefreshToken()` in `tokenManager.ts`
 
 ### REGRESSION RISKS
@@ -515,7 +515,7 @@ This ensures integration tests validate the exact same route registrations that 
 | `backend/auth-service/cmd/main.go` | MODIFY | Extract SetupRouter, adopt shared middleware | Add `func SetupRouter(cfg *config.Config) *gin.Engine`; main() calls SetupRouter then starts server; replace `middleware.JWTMiddleware(authService)` with `middleware.JWTMiddleware(cfg.JWTSecret)`; remove internal middleware package import | Shared middleware reuse; router testability for integration tests | CRITERION_1, CRITERION_2 |
 | `backend/analytics-service/cmd/main.go` | MODIFY | Extract SetupRouter, restructure routes, add JWT auth | Add `func SetupRouter(jwtSecret string) *gin.Engine`; main() calls SetupRouter; create `/api` route group with JWTMiddleware; move 5 API routes under group; keep /health at root; add JWT_SECRET env config | Route group auth; router testability | CRITERION_1, CRITERION_2 |
 | `backend/customer-service/cmd/main.go` | MODIFY | Extract SetupRouter, attach JWTMiddleware to groups | Add `func SetupRouter(jwtSecret string) *gin.Engine`; main() calls SetupRouter; add `customer.Use(middleware.JWTMiddleware(jwtSecret))` and `underwriter.Use(...)`; add JWT_SECRET env config | Protect all customer/underwriter routes; router testability | CRITERION_1, CRITERION_2 |
-| `backend/customer-service/go.mod` | MODIFY | Add shared module dependency | Add `require github.com/agrisompo/shared v0.0.0` + `replace github.com/agrisompo/shared => ../shared` | customer-service must import shared middleware | CRITERION_2 |
+| `backend/customer-service/go.mod` | MODIFY | Add shared module dependency | Add `require github.com/agronexus/shared v0.0.0` + `replace github.com/agronexus/shared => ../shared` | customer-service must import shared middleware | CRITERION_2 |
 | `backend/gis-report-service/cmd/main.go` | MODIFY | Extract SetupRouter, restructure routes, add JWT auth | Add `func SetupRouter(jwtSecret string) *gin.Engine`; main() calls SetupRouter; create `/api` route group with JWTMiddleware; move 7 API routes under group; keep /health at root; add JWT_SECRET env config | Route group auth; router testability | CRITERION_1, CRITERION_2 |
 
 ### TEST OPERATIONS
@@ -612,9 +612,9 @@ docker-compose.yml
 | ASPECT | DETAIL |
 |---|---|
 | CURRENT_SOURCE_RECONCILIATION | Current middleware is in `backend/auth-service/internal/middleware/` — blocked by Go internal rule from cross-module import. No shared middleware exists. |
-| PLANNED_IMPLEMENTATION | Create `backend/shared/middleware/jwt_middleware.go` with `JWTMiddleware(jwtSecret string) gin.HandlerFunc`. Package `github.com/agrisompo/shared/middleware`. Add golang-jwt dependency to shared go.mod. |
+| PLANNED_IMPLEMENTATION | Create `backend/shared/middleware/jwt_middleware.go` with `JWTMiddleware(jwtSecret string) gin.HandlerFunc`. Package `github.com/agronexus/shared/middleware`. Add golang-jwt dependency to shared go.mod. |
 | PLANNED_TEST_EVIDENCE | Unit tests for shared middleware. |
-| PLANNED_STRUCTURAL_EVIDENCE | File exists at `backend/shared/middleware/jwt_middleware.go`. All 4 services import from `github.com/agrisompo/shared/middleware`. |
+| PLANNED_STRUCTURAL_EVIDENCE | File exists at `backend/shared/middleware/jwt_middleware.go`. All 4 services import from `github.com/agronexus/shared/middleware`. |
 | OPEN_QUESTION | Customer-service must add shared dependency. Need `go mod tidy` after changes. |
 
 ### CRITERION_3: Integration tests for each route group confirming 401 on missing/invalid token

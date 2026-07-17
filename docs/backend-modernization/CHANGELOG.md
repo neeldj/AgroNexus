@@ -1,4 +1,4 @@
-# AgriSompu Backend Modernization — Changelog
+# AgroNexus Backend Modernization — Changelog
 
 ## Policy
 
@@ -21,7 +21,7 @@
 **COMMIT:** feat(auth): enforce JWT on protected backend routes
 
 ### Behavior change
-- Created shared JWT middleware at `backend/shared/middleware/jwt_middleware.go` in new `github.com/agrisompo/shared/middleware` package
+- Created shared JWT middleware at `backend/shared/middleware/jwt_middleware.go` in new `github.com/agronexus/shared/middleware` package
 - Extracted `SetupRouter()` production router construction in all 4 services, used by both `main()` and integration tests
 - Attached shared `JWTMiddleware` to all 40 protected target routes
 - 9 public routes remain outside JWT middleware (3 health, 4 public auth, 2 static reports)

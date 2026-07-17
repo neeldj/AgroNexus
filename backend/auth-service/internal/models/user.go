@@ -47,6 +47,7 @@ type LoginRequest struct {
 
 // LoginResponse represents the response after successful login with OTP sent
 type LoginResponse struct {
-	Message string `json:"message"`
-	OTPSent bool   `json:"otp_sent"`
+	Message string  `json:"message"`
+	OTPSent bool    `json:"otp_sent"`
+	DemoOTP *string `json:"demo_otp,omitempty"`
 }

@@ -1,5 +1,5 @@
 # Start All Services - PowerShell Script
-# This script starts all AgriSompo services in individual terminal windows
+# This script starts all AgroNexus services in individual terminal windows
 
 $projectRoot = $PSScriptRoot
 
@@ -13,7 +13,7 @@ $services = @(
 )
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "AgriSompo - Multi-Service Launcher" -ForegroundColor Cyan
+Write-Host "AgroNexus - Multi-Service Launcher" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 

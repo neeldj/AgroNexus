@@ -9,6 +9,7 @@ export interface AuthUser {
 export interface LoginResponse {
   message: string;
   otp_sent: boolean;
+  demo_otp?: string;
 }
 
 export interface TokenPair {

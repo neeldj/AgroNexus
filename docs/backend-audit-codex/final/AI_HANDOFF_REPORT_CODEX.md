@@ -1,8 +1,8 @@
-# AgriSompu Backend Engineering Audit — Codex Handoff Report
+# AgroNexus Backend Engineering Audit — Codex Handoff Report
 
 ## SECTION A — VERIFIED PROJECT PROFILE
 
-**PROJECT_NAME:** AgriSompu
+**PROJECT_NAME:** AgroNexus
 **PRIMARY_BACKEND_LANGUAGE:** Go 1.25.0
 **GO_VERSION:** 1.25.0 (go.mod)
 **HTTP_FRAMEWORK:** gin-gonic/gin v1.10.0
@@ -24,7 +24,7 @@
 **OBSERVABILITY_MATURITY:** Level 0 — No metrics, no structured logging, no distributed tracing, no request correlation IDs.
 **PRODUCTION_READINESS:** Level 1 — Basic health endpoints exist on 3/4 services. No graceful shutdown (3/4 services). No HTTP timeouts. No readiness probes.
 
-**PROJECT_PURPOSE:** AgriSompu is an agricultural insurance software platform managing farmers, land plots (geospatial), insurance policies (various crop plans), claim processing, and PDF reporting. It serves multiple user roles including administrators, underwriters, customers, and farmers. The application processes insurance claims against crop policies, manages policy change/cancellation requests, generates GIS-based field maps and dashboard reports, and provides analytics on policy portfolios. It is designed for single-organization use with farmers and underwriters as the primary user groups.
+**PROJECT_PURPOSE:** AgroNexus is an agricultural insurance software platform managing farmers, land plots (geospatial), insurance policies (various crop plans), claim processing, and PDF reporting. It serves multiple user roles including administrators, underwriters, customers, and farmers. The application processes insurance claims against crop policies, manages policy change/cancellation requests, generates GIS-based field maps and dashboard reports, and provides analytics on policy portfolios. It is designed for single-organization use with farmers and underwriters as the primary user groups.
 
 **VERIFIED_ARCHITECTURE_SUMMARY:** The backend consists of four independently compiled Go service executables sharing a single SQLite database file via bind-mount in Docker Compose. The auth-service manages user authentication (login, OTP verification, JWT issuance, token refresh, logout). The customer-service implements all domain CRUD operations (farmers, policies, claims, notifications, documents). The analytics-service provides read-only dashboard aggregation and policy analytics. The gis-report-service handles GIS field queries and generates PDF reports via external Node.js capture scripts.
 
@@ -559,7 +559,7 @@ BACKEND-CODEX-P3-006 (Migration tooling)
 **EVIDENCE_ID:** EVIDENCE-JWT-001
 **FILE:** backend/auth-service/internal/config/config.go
 **SYMBOL_ROUTE_TABLE_OR_CONFIG:** JWT_SECRET default
-**OBSERVATION:** Hardcoded fallback JWT secret: "agrisompo-platform-secret-key-minimum-256-bits-length-required"
+**OBSERVATION:** Hardcoded fallback JWT secret: "agronexus-platform-secret-key-minimum-256-bits-length-required"
 **WHY_IT_MATTERS:** If environment variable is missing, a known string is used as signing key
 **RELATED_FINDING_IDS:** FINDING-SEC-002
 **RELATED_PARAMETER_IDS:** PARAM-016, PARAM-035

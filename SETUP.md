@@ -11,7 +11,7 @@ This is a comprehensive guide to set up and run the Agricultural Insurance GIS P
 ## Project Structure
 
 ```
-AgriSompo/
+AgroNexus/
 ├── .env                                # ✓ Configuration file (created)
 ├── start-services.ps1                  # ✓ Main startup script
 ├── backend/
@@ -63,7 +63,7 @@ GIS_SERVICE_PORT=8083
 FRONTEND_PORT=3000
 
 # SECURITY
-JWT_SECRET=agrisompo-platform-secret-key-minimum-256-bits-length-required
+JWT_SECRET=agronexus-platform-secret-key-minimum-256-bits-length-required
 
 # DEVELOPMENT
 GIN_MODE=debug

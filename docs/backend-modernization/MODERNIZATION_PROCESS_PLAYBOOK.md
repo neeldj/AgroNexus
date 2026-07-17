@@ -1,8 +1,8 @@
-# AgriSompu Backend Modernization Execution Playbook
+# AgroNexus Backend Modernization Execution Playbook
 
 **Document role:** Canonical process-control document for the post-audit
 backend modernization program.\
-**Project:** AgriSompu agricultural insurance backend\
+**Project:** AgroNexus agricultural insurance backend\
 **Status:** ACTIVE\
 **Audit status:** FROZEN / READ-ONLY\
 **Modernization status:** PRE-IMPLEMENTATION SETUP\
@@ -850,7 +850,7 @@ P0-001.
 When this file is attached to a new ChatGPT or coding-planning
 conversation, use the following instruction:
 
-> Read the attached AgriSompu Backend Modernization Execution Playbook
+> Read the attached AgroNexus Backend Modernization Execution Playbook
 > as the controlling process document. We are executing the frozen
 > canonical backend audit one task at a time. Do not restart the audit
 > and do not propose a broad backend rewrite. First identify the current
@@ -862,4 +862,4 @@ conversation, use the following instruction:
 
 ------------------------------------------------------------------------
 
-**END OF AGRISOMPU BACKEND MODERNIZATION EXECUTION PLAYBOOK**
+**END OF AGRONEXUS BACKEND MODERNIZATION EXECUTION PLAYBOOK**

@@ -1,0 +1,140 @@
+# ------------------------------------------------------------------
+# HTTPS server — PRODUCTION ONLY
+#
+# Rename to agronexus-https.conf after substituting environment
+# variables to activate TLS.
+#
+# Environment variables (substituted by envsubst or start-nginx.ps1):
+#   NGINX_HTTPS_PORT           — default 443
+#   NGINX_SERVER_NAME          — default localhost
+#   SSL_CERTIFICATE_PATH       — path to PEM-encoded certificate
+#   SSL_CERTIFICATE_KEY_PATH   — path to PEM-encoded private key
+#
+# Certificate requirements:
+#   - PEM format
+#   - File at SSL_CERTIFICATE_PATH should contain the full chain
+#     (server cert + intermediates) for OCSP stapling verification
+# ------------------------------------------------------------------
+
+server {
+    listen ${NGINX_HTTPS_PORT} ssl;
+    server_name ${NGINX_SERVER_NAME};
+
+    ssl_certificate     "${SSL_CERTIFICATE_PATH}";
+    ssl_certificate_key "${SSL_CERTIFICATE_KEY_PATH}";
+    ssl_trusted_certificate "${SSL_CERTIFICATE_PATH}";
+
+    # OCSP stapling — requires resolver to look up OCSP responder
+    resolver 8.8.8.8 1.1.1.1 valid=300s ipv6=off;
+    resolver_timeout 10s;
+    ssl_stapling on;
+    ssl_stapling_verify on;
+
+    client_max_body_size 20m;
+
+    # ------------------------------------------------------------------
+    # Security headers
+    # ------------------------------------------------------------------
+    include conf.d/security-headers.conf;
+
+    # ------------------------------------------------------------------
+    # Health
+    # ------------------------------------------------------------------
+    location /health {
+        access_log off;
+        return 200 'ok';
+        add_header Content-Type text/plain;
+    }
+
+    # ------------------------------------------------------------------
+    # Auth service
+    # ------------------------------------------------------------------
+    location /api/auth/ {
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://auth_service;
+    }
+
+    # ------------------------------------------------------------------
+    # Customer service
+    # ------------------------------------------------------------------
+    location /api/customer/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://customer_service;
+    }
+
+    location /api/underwriter/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://customer_service;
+    }
+
+    # ------------------------------------------------------------------
+    # Analytics service (path rewrite)
+    # ------------------------------------------------------------------
+    location ^~ /api/analytics/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        rewrite ^/api/analytics/(.*)$ /api/$1 break;
+        proxy_pass http://analytics_service;
+    }
+
+    # ------------------------------------------------------------------
+    # GIS service (path rewrite)
+    # ------------------------------------------------------------------
+    location ^~ /api/gis/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        rewrite ^/api/gis/(.*)$ /api/$1 break;
+        proxy_pass http://gis_service;
+    }
+
+    # ------------------------------------------------------------------
+    # Reports API
+    # ------------------------------------------------------------------
+    location ^~ /api/reports/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://gis_service;
+    }
+
+    # ------------------------------------------------------------------
+    # Reports static
+    # ------------------------------------------------------------------
+    location /reports/ {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://customer_service;
+    }
+
+    # ------------------------------------------------------------------
+    # Frontend
+    # ------------------------------------------------------------------
+    location / {
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://frontend_app;
+        proxy_buffering off;
+    }
+}

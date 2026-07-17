@@ -1,4 +1,4 @@
-# AgriSompu Backend Modernization — Implementation Rules
+# AgroNexus Backend Modernization — Implementation Rules
 
 **Derived from:** MODERNIZATION_PROCESS_PLAYBOOK.md
 

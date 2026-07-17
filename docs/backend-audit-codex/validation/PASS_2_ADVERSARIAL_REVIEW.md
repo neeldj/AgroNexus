@@ -1,4 +1,4 @@
-# PASS 2 Adversarial Security Review - AgriSompu Backend
+# PASS 2 Adversarial Security Review - AgroNexus Backend
 
 **Review Date:** 2025-01-20  
 **Reviewer:** Independent Adversarial Security Analysis  

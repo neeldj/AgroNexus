@@ -1,4 +1,4 @@
-# Nginx reverse proxy for AgriSompo
+# Nginx reverse proxy for AgroNexus
 
 This folder contains a reverse-proxy configuration that routes:
 

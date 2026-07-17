@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/agrisompo/customer-service/internal/services"
+	"github.com/agronexus/customer-service/internal/services"
 )
 
 type DashboardHandler struct {

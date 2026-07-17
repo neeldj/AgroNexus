@@ -62,3 +62,13 @@ This is a compact index. Source remains authoritative for later security- or tra
 - Environment/operations → `.env`, `start-services.ps1`, `nginx/start-nginx.ps1`, `nginx/stop-nginx.ps1`
 - Tests → `backend/shared/database/connection_test.go`, `test-proxy.js`, `test-proxy-manual.js`
 - CI/CD → NOT VERIFIED; no CI configuration found.
+
+## Phase 3B.3 — Database & GIS Production Hardening
+
+- Evidence file → `evidence/10-phase-3B3-database-production-hardening.md`
+- Config changes → `backend/*/internal/config/database.go` (3 files): all services now use shared `database.NewConnection()`
+- PRAGMA coverage → All 4 services + launcher apply WAL, synchronous=NORMAL, busy_timeout=5000, foreign_keys=ON, cache_size=-64000, temp_store=MEMORY
+- Pool limits → All 4 services: MaxOpenConns=10, MaxIdleConns=5, ConnMaxLifetime=1h, ConnMaxIdleTime=10m
+- GIS concurrency → Per-request unique temp filenames with defer cleanup in `backend/gis-report-service/internal/handlers/report_handler.go` and `backend/gis-report-service/internal/services/report_service.go`
+- Connection lifecycle → All main.go files have `defer config.CloseDB()` and signal-based graceful shutdown
+- Backup strategy → Documented online backup via `.backup` command; restore procedure; consistency requirements

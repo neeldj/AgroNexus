@@ -50,7 +50,7 @@
 //           variant="h6"
 //           sx={{ flexGrow: 1 }}
 //         >
-//           AgriSompo Customer Portal
+//           AgroNexus Customer Portal
 //         </Typography>
 
 //         <IconButton
@@ -170,7 +170,7 @@ export default function CustomerHeader({
             variant="h5"
             fontWeight="bold"
           >
-            🌾 AgriSompo Customer Portal
+            🌾 AgroNexus Customer Portal
           </Typography>
 
           <Box

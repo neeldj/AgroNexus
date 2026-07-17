@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/agrisompo/auth-service/internal/services"
+	"github.com/agronexus/auth-service/internal/services"
 )
 
 // JWTMiddleware validates JWT tokens in the Authorization header

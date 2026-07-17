@@ -19,12 +19,12 @@ func assertPathSafe(t *testing.T, dbPath string) {
 	if err != nil {
 		t.Fatalf("filepath.Abs(%s): %v", dbPath, err)
 	}
-	realDB := "E:\\Tech Mahindra\\AgriSompu\\agri-insurance.db"
+	realDB := "E:\\Tech Mahindra\\AgroNexus\\agri-insurance.db"
 	realAbs, _ := filepath.Abs(realDB)
 	if abs == realAbs {
 		t.Fatalf("STOP_CONDITION_TRIGGERED: REAL_DATABASE_PATH_SAFETY_ASSERTION_FAILED — path %q equals real project DB", abs)
 	}
-	safePrefix := "E:\\Tech Mahindra\\AgriSompu\\.bootstrap-seed-reconciliation-001"
+	safePrefix := "E:\\Tech Mahindra\\AgroNexus\\.bootstrap-seed-reconciliation-001"
 	if !strings.HasPrefix(abs, safePrefix) {
 		t.Fatalf("STOP_CONDITION_TRIGGERED: REAL_DATABASE_PATH_SAFETY_ASSERTION_FAILED — path %q not under %s", abs, safePrefix)
 	}
@@ -165,7 +165,7 @@ func runLauncher(t *testing.T, launcherPath string, workDir string) (exitCode in
 // a seed checksum corruption in the DATABASE_CURRENT path and refuses
 // to start services.
 func TestV021_RuntimeScenario(t *testing.T) {
-	workDir := filepath.Join("E:\\Tech Mahindra\\AgriSompu\\.bootstrap-seed-reconciliation-001", "v021")
+	workDir := filepath.Join("E:\\Tech Mahindra\\AgroNexus\\.bootstrap-seed-reconciliation-001", "v021")
 	dbPath := filepath.Join(workDir, "agri-insurance.db")
 	assertPathSafe(t, dbPath)
 
@@ -314,7 +314,7 @@ func TestV021_RuntimeScenario(t *testing.T) {
 // TestV022_RuntimeScenario proves that the compiled launcher detects
 // a missing schema_seeds row and refuses to start services.
 func TestV022_RuntimeScenario(t *testing.T) {
-	workDir := filepath.Join("E:\\Tech Mahindra\\AgriSompu\\.bootstrap-seed-reconciliation-001", "v022")
+	workDir := filepath.Join("E:\\Tech Mahindra\\AgroNexus\\.bootstrap-seed-reconciliation-001", "v022")
 	dbPath := filepath.Join(workDir, "agri-insurance.db")
 	assertPathSafe(t, dbPath)
 

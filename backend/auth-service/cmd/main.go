@@ -1,7 +1,7 @@
 package main
 
 import (
-	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -9,16 +9,19 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/agrisompo/auth-service/internal/config"
-	"github.com/agrisompo/auth-service/internal/handlers"
-	"github.com/agrisompo/auth-service/internal/services"
-	"github.com/agrisompo/shared/database"
-	"github.com/agrisompo/shared/middleware"
+	"github.com/agronexus/auth-service/internal/config"
+	"github.com/agronexus/auth-service/internal/handlers"
+	"github.com/agronexus/auth-service/internal/services"
+	"github.com/agronexus/shared/database"
+	"github.com/agronexus/shared/logging"
+	"github.com/agronexus/shared/middleware"
 )
 
 func main() {
+	logging.InitLogger("auth-service")
+
 	cfg := config.LoadConfig()
-	log.Printf("Starting Auth Service on port %s", cfg.Port)
+	slog.Info("starting service", "port", cfg.Port)
 
 	router := SetupRouter(cfg)
 
@@ -29,7 +32,8 @@ func main() {
 
 	go func() {
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("Server error: %v", err)
+			slog.Error("server error", "error", err)
+			os.Exit(1)
 		}
 	}()
 
@@ -37,31 +41,32 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 
-	log.Println("Shutting down Auth Service...")
+	slog.Info("shutting down")
 
 	if err := server.Close(); err != nil {
-		log.Printf("Server shutdown error: %v", err)
+		slog.Error("server shutdown error", "error", err)
 	}
 
-	log.Println("Auth Service stopped")
+	slog.Info("stopped")
 }
 
 func SetupRouter(cfg *config.Config) *gin.Engine {
-	log.Printf("Attempting to connect to database at: %s", cfg.DBPath)
+	slog.Info("connecting to database", "path", cfg.DBPath)
 	dbConfig := database.DefaultConfig(cfg.DBPath)
 	dbConnection, err := database.NewConnection(dbConfig)
 	if err != nil {
-		log.Fatalf("Failed to initialize database: %v", err)
+		slog.Error("failed to initialize database", "error", err)
+		os.Exit(1)
 	}
 
 	authService := services.NewAuthService(dbConnection.DB, cfg.JWTSecret)
-	authHandler := handlers.NewAuthHandler(authService)
+	authHandler := handlers.NewAuthHandler(authService, cfg.DemoMode)
 
 	router := gin.Default()
 
 	router.Use(corsMiddleware())
-	router.Use(gin.Logger())
-	router.Use(gin.Recovery())
+	router.Use(middleware.CorrelationMiddleware())
+	router.Use(middleware.MetricsMiddleware())
 
 	publicRoutes := router.Group("/api/auth")
 	{
@@ -78,6 +83,8 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 	}
 
 	router.GET("/health", authHandler.Health)
+	router.GET("/ready", middleware.ReadyHandler(dbConnection.DB, "auth-service"))
+	router.GET("/metrics", middleware.GetMetricsHandler())
 
 	return router
 }

@@ -36,12 +36,14 @@ export function LoginPage() {
   const [email, setEmail] = useState(defaultEmail);
   const [password, setPassword] = useState(defaultPassword);
   const [otp, setOtp] = useState('');
+  const [demoOTP, setDemoOTP] = useState<string | undefined>(undefined);
   const [fieldError, setFieldError] = useState<string | null>(null);
 
   const loginMutation = useMutation({
     mutationFn: () => authService.login(email, password),
-    onSuccess: () => {
+    onSuccess: (data) => {
       setFieldError(null);
+      setDemoOTP(data.demo_otp);
       setStep('otp');
     },
   });
@@ -107,7 +109,7 @@ export function LoginPage() {
           <Stack spacing={3}>
             <Box>
               <Typography variant="h4" component="h1">
-                AgriSompo {role ? role.charAt(0).toUpperCase() + role.slice(1) + ' Portal' : ''}
+                AgroNexus {role ? role.charAt(0).toUpperCase() + role.slice(1) + ' Portal' : ''}
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 1 }}>
                 Agricultural insurance GIS reporting
@@ -148,7 +150,17 @@ export function LoginPage() {
             ) : (
               <Box component="form" onSubmit={handleOTPSubmit}>
                 <Stack spacing={2.5}>
-                  <Alert severity="info">Use the OTP printed by the auth service console.</Alert>
+                  {demoOTP ? (
+                    <Alert severity="warning" sx={{ border: '2px dashed #f57c00' }}>
+                      <Typography variant="subtitle2" fontWeight="bold">Demo Mode</Typography>
+                      <Typography variant="h4" sx={{ letterSpacing: 8, fontFamily: 'monospace', fontWeight: 700, my: 1 }}>
+                        {demoOTP}
+                      </Typography>
+                      <Typography variant="caption">Temporary demo feature — Not for production</Typography>
+                    </Alert>
+                  ) : (
+                    <Alert severity="info">Use the OTP printed by the auth service console.</Alert>
+                  )}
                   <TextField
                     autoComplete="one-time-code"
                     inputProps={{ inputMode: 'numeric', maxLength: 6 }}

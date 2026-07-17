@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/agrisompo/gis-report-service/internal/handlers"
+	"github.com/agronexus/gis-report-service/internal/handlers"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -14,7 +14,7 @@ const testJWTSecret = "test-secret-key-for-gis-report-service-test"
 func generateValidToken() string {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": "usr-test-001",
-		"email":   "test@agrisompo.com",
+		"email":   "test@agronexus.com",
 		"role":    "farmer",
 	})
 	s, _ := token.SignedString([]byte(testJWTSecret))

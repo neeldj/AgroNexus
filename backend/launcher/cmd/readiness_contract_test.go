@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/agrisompo/launcher/internal/process"
-	"github.com/agrisompo/launcher/internal/readiness"
+	"github.com/agronexus/launcher/internal/process"
+	"github.com/agronexus/launcher/internal/readiness"
 )
 
 func TestBackendHealthReadinessContract(t *testing.T) {

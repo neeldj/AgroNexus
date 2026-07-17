@@ -1,6 +1,6 @@
-# AgriSompu Backend Modernization — Implementation Roadmap
+# AgroNexus Backend Modernization — Implementation Roadmap
 
-**Program:** AgriSompu Backend Modernization
+**Program:** AgroNexus Backend Modernization
 **Canonical backlog:** 30 tasks (frozen from docs/backend-audit-codex/final/15-master-improvement-backlog.md)
 **Current execution pointer:** BACKEND-CODEX-P0-001
 

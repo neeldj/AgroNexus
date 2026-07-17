@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/agrisompo/customer-service/internal/models"
-	"github.com/agrisompo/customer-service/internal/services"
+	"github.com/agronexus/customer-service/internal/models"
+	"github.com/agronexus/customer-service/internal/services"
 )
 import "database/sql"
 

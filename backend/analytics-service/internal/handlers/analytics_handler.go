@@ -3,8 +3,8 @@ package handlers
 import (
 	"net/http"
 
-	"github.com/agrisompo/analytics-service/internal/models"
-	"github.com/agrisompo/analytics-service/internal/services"
+	"github.com/agronexus/analytics-service/internal/models"
+	"github.com/agronexus/analytics-service/internal/services"
 	"github.com/gin-gonic/gin"
 )
 

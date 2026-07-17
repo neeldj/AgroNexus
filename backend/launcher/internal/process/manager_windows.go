@@ -54,7 +54,7 @@ var globalJobHandle windows.Handle
 
 func init() {
 	sa := &windows.SecurityAttributes{}
-	jobName, err := windows.UTF16PtrFromString("AgriSompoLauncherJob")
+	jobName, err := windows.UTF16PtrFromString("AgroNexusLauncherJob")
 	if err != nil {
 		log.Printf("[launcher] Warning: CreateJobObject name conversion failed: %v", err)
 		return

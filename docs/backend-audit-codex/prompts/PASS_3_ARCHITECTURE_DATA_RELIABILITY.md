@@ -3,7 +3,7 @@
 ## ROLE
 
 You are performing PASS 3 of a staged, evidence-driven backend
-engineering audit of the AgriSompu repository.
+engineering audit of the AgroNexus repository.
 
 This pass evaluates backend architecture, service boundaries,
 persistence design, data integrity, transaction safety, concurrency

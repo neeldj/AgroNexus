@@ -27,7 +27,7 @@ export function Layout() {
           <Stack direction="row" spacing={1.25} alignItems="center" sx={{ flexGrow: 1 }}>
             <DashboardOutlinedIcon color="primary" />
             <Typography variant="h6" component="div">
-              AgriSompo
+              AgroNexus
             </Typography>
             <Stack direction="row" spacing={2} sx={{ ml: 4 }}>
               <Link component={RouterLink} to={isFarmer ? '/customer/dashboard' : '/dashboard'} underline="none">

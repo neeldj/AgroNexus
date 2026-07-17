@@ -1,6 +1,6 @@
 # Analytics Service
 
-The Analytics Service provides policy overview and filtering capabilities for the AgriSompo agricultural insurance platform.
+The Analytics Service provides policy overview and filtering capabilities for the AgroNexus agricultural insurance platform.
 
 ## Features
 

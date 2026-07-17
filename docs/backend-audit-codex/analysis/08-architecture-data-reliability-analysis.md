@@ -8,7 +8,7 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-This pass evaluates backend architecture, service boundaries, persistence design, data integrity, transaction safety, concurrency behavior, failure handling, resource lifecycle, and operational reliability across the four AgriSompu backend services.
+This pass evaluates backend architecture, service boundaries, persistence design, data integrity, transaction safety, concurrency behavior, failure handling, resource lifecycle, and operational reliability across the four AgroNexus backend services.
 
 **Architecture:** MULTIPLE BACKEND SERVICES — four independent Go processes sharing one SQLite database via bind-mount. No inter-service HTTP/RPC calls observed. No independent deployment evidence (single `docker-compose.yml` deploys all).
 
@@ -392,7 +392,7 @@ Multiple handlers across SERVICES 001, 003, and 004 return raw `err.Error()` in 
 |---|---|---|---|---|---|---|---|---|---|
 | CFG-001 | DB_PATH | SERVICE-001,002,004 | `shared/config.GetDbPath()` via `.env` or env | `"agri-insurance.db"` | NO | NO — default used if missing | NO | Falls back to default; relative-to-project-root resolution | `shared/config/env.go:90-110` |
 | CFG-002 | DB_PATH | SERVICE-003 | Hardcoded string in `cmd/main.go` | `"../../agri-insurance.db"` | YES | NO — hardcoded path is always used | NO | Fails at `sql.Open` time (Fatal error) | `customer-service/cmd/main.go:15` |
-| CFG-003 | JWT_SECRET | SERVICE-002 | `shared/config.GetEnv("JWT_SECRET", hardcoded-default)` | `"agrisompo-platform-secret-key-minimum-256-bits-length-required"` | NO | NO | YES — hardcoded default is a secret | Falls back to hardcoded default | `auth-service/internal/config/config.go:25` |
+| CFG-003 | JWT_SECRET | SERVICE-002 | `shared/config.GetEnv("JWT_SECRET", hardcoded-default)` | `"agronexus-platform-secret-key-minimum-256-bits-length-required"` | NO | NO | YES — hardcoded default is a secret | Falls back to hardcoded default | `auth-service/internal/config/config.go:25` |
 | CFG-004 | AUTH_SERVICE_PORT | SERVICE-002 | `shared/config.GetEnv("AUTH_SERVICE_PORT", "8001")` | `"8001"` | NO | NO | NO | Falls back to default | `auth-service/internal/config/config.go:26` |
 | CFG-005 | ANALYTICS_SERVICE_PORT | SERVICE-001 | `shared/config.GetEnv("ANALYTICS_SERVICE_PORT", "8082")` | `"8082"` | NO | NO | NO | Falls back to default | `analytics-service/cmd/main.go:51` |
 | CFG-006 | GIS_SERVICE_PORT | SERVICE-004 | `shared/config.GetEnv("GIS_SERVICE_PORT", "8083")` | `"8083"` | NO | NO | NO | Falls back to default | `gis-report-service/cmd/main.go:71` |
@@ -403,7 +403,7 @@ Multiple handlers across SERVICES 001, 003, and 004 return raw `err.Error()` in 
 
 ### Configuration Findings
 
-- **JWT_SECRET with hardcoded default (CFG-003):** The default secret `"agrisompo-platform-secret-key-minimum-256-bits-length-required"` is hardcoded in source and would be used if the environment variable is not set. In production deployment, this must be overridden via environment variable. The Docker Compose file does not set `JWT_SECRET`. This is not a Pass 2 finding duplication — it is a configuration/operations concern rather than an authentication enforcement concern. However, note that in the current Compose topology, all services share the same environment, so the same JWT_SECRET would be used.
+- **JWT_SECRET with hardcoded default (CFG-003):** The default secret `"agronexus-platform-secret-key-minimum-256-bits-length-required"` is hardcoded in source and would be used if the environment variable is not set. In production deployment, this must be overridden via environment variable. The Docker Compose file does not set `JWT_SECRET`. This is not a Pass 2 finding duplication — it is a configuration/operations concern rather than an authentication enforcement concern. However, note that in the current Compose topology, all services share the same environment, so the same JWT_SECRET would be used.
 - **Hardcoded DB path in SERVICE-003 (CFG-002):** Unlike other services, customer-service hardcodes the database path as a relative path `"../../agri-insurance.db"`, making it dependent on the working directory. Docker Compose sets `working_dir: /app/backend/customer-service` which resolves this.
 - **Non-configurable port (CFG-007):** SERVICE-003 port is hardcoded at `:8004` with no environment variable override.
 

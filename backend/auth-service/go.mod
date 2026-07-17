@@ -1,16 +1,16 @@
-module github.com/agrisompo/auth-service
+module github.com/agronexus/auth-service
 
 go 1.25.0
 
 require (
-	github.com/agrisompo/shared v0.0.0
+	github.com/agronexus/shared v0.0.0
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/google/uuid v1.6.0
 	golang.org/x/crypto v0.48.0
 )
 
-replace github.com/agrisompo/shared => ../shared
+replace github.com/agronexus/shared => ../shared
 
 require (
 	github.com/bytedance/gopkg v0.1.3 // indirect

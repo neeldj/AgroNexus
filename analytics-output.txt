@@ -1,0 +1,28 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /health                   --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).Health-fm (4 handlers)
+[GIN-debug] GET    /api/dashboard            --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).GetDashboard-fm (5 handlers)
+[GIN-debug] GET    /api/policies             --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).GetPolicies-fm (5 handlers)
+[GIN-debug] GET    /api/policies/:id         --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).GetPolicyByID-fm (5 handlers)
+[GIN-debug] GET    /api/overview             --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).GetOverview-fm (5 handlers)
+[GIN-debug] GET    /api/filter-options       --> github.com/agronexus/analytics-service/internal/handlers.(*AnalyticsHandler).GetFilterOptions-fm (5 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8082
+[GIN] 2026/07/17 - 09:14:33 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:16:37 | 200 |   1.04ms |       127.0.0.1 | GET      "/api/dashboard"
+[GIN] 2026/07/17 - 09:16:37 | 200 |  780.5µs |       127.0.0.1 | GET      "/api/policies"
+[GIN] 2026/07/17 - 09:16:37 | 200 |       0s |       127.0.0.1 | GET      "/api/overview"
+[GIN] 2026/07/17 - 09:21:27 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:21:57 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:23:34 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:24:12 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:24:15 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:15 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:25 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:25:28 | 200 |       0s |       127.0.0.1 | GET      "/health"
+[GIN] 2026/07/17 - 09:27:02 | 200 |       0s |       127.0.0.1 | GET      "/health"

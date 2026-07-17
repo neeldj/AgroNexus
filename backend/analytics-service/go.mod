@@ -1,15 +1,15 @@
-module github.com/agrisompo/analytics-service
+module github.com/agronexus/analytics-service
 
 go 1.25.0
 
 require (
-	github.com/agrisompo/shared v0.0.0
+	github.com/agronexus/shared v0.0.0
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/mattn/go-sqlite3 v1.14.45
 )
 
-replace github.com/agrisompo/shared => ../shared
+replace github.com/agronexus/shared => ../shared
 
 require (
 	github.com/bytedance/gopkg v0.1.3 // indirect

@@ -14,7 +14,7 @@ import (
 // disconnected test-only service matrices.
 
 func TestEFC_LifecycleBoundaries(t *testing.T) {
-	workDir := filepath.Join("E:\\Tech Mahindra\\AgriSompu\\.bootstrap-seed-reconciliation-001", "efc")
+	workDir := filepath.Join("E:\\Tech Mahindra\\AgroNexus\\.bootstrap-seed-reconciliation-001", "efc")
 	dbPath := filepath.Join(workDir, "agri-insurance.db")
 	assertPathSafe(t, dbPath)
 
@@ -36,7 +36,7 @@ func TestEFC_LifecycleBoundaries(t *testing.T) {
 	t.Run("EFC003_EarlyChildExitFailFast", func(t *testing.T) {
 		cmd := exec.Command(launcherPath)
 		cmd.Dir = workDir
-		cmd.Env = append(cmd.Environ(), "AGRISOMPO_READINESS_TIMEOUT_SECONDS=1")
+		cmd.Env = append(cmd.Environ(), "AGRONEXUS_READINESS_TIMEOUT_SECONDS=1")
 
 		start := time.Now()
 		out, err := cmd.CombinedOutput()

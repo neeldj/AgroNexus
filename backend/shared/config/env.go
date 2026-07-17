@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -107,6 +108,30 @@ func GetDbPath() string {
 	}
 
 	return dbPath
+}
+
+// DevJWTSecret is the fallback secret used in development mode only.
+// Production deployments must set JWT_SECRET explicitly.
+const DevJWTSecret = "agronexus-platform-secret-key-minimum-256-bits-length-required"
+
+// GetJWTSecret returns the JWT secret from the environment.
+//
+// In production mode (GIN_MODE=release), startup fails if JWT_SECRET is missing.
+// In development mode, a warning is logged and a hardcoded fallback is used
+// so that existing developer workflows remain simple.
+func GetJWTSecret() (string, error) {
+	secret := os.Getenv("JWT_SECRET")
+	if secret != "" {
+		return secret, nil
+	}
+
+	mode := os.Getenv("GIN_MODE")
+	if mode == "release" {
+		return "", fmt.Errorf("JWT_SECRET environment variable is required in production mode")
+	}
+
+	log.Println("WARNING: JWT_SECRET not set. Using development fallback. Do not use in production.")
+	return DevJWTSecret, nil
 }
 
 // findProjectRoot finds the project root by looking for .env file

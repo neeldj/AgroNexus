@@ -5,9 +5,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/agrisompo/customer-service/internal/services"
+	"github.com/agronexus/customer-service/internal/services"
 )
-//import "GetFarmerIDByUserID" from "/home/varsha/Documents/intern/AGRISOMPO/AgriSompu/backend/customer-service/internal/handlers/policy_handler.go";
+//import "GetFarmerIDByUserID" from "/home/varsha/Documents/intern/AGRONEXUS/AgroNexus/backend/customer-service/internal/handlers/policy_handler.go";
 type ReportHandler struct {
 	service *services.ReportService
 }

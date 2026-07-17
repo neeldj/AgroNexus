@@ -6,13 +6,13 @@ SERVICE_ID: SERVICE-001
 
 SERVICE_NAME: analytics-service
 ENTRYPOINT: `backend/analytics-service/cmd/main.go`
-GO_MODULE: `github.com/agrisompo/analytics-service` (`backend/analytics-service/go.mod`)
+GO_MODULE: `github.com/agronexus/analytics-service` (`backend/analytics-service/go.mod`)
 LISTEN_ADDRESS: `:<ANALYTICS_SERVICE_PORT>`
 PORT: `8082` default
 ROUTER: Gin `gin.Default()`
 DATABASE_ACCESS: `internal/config.GetDatabase` → `sql.Open("sqlite3", dbPath)` and `Ping`; direct SQL in `AnalyticsService`
 DATABASE_FILE_OR_DSN: `DB_PATH`, default `agri-insurance.db`, resolved by `backend/shared/config/env.go:GetDbPath`
-SHARED_PACKAGES: `github.com/agrisompo/shared/config`
+SHARED_PACKAGES: `github.com/agronexus/shared/config`
 INTERNAL_NETWORK_DEPENDENCIES: NOT VERIFIED (no HTTP client call found in service source)
 EXTERNAL_DEPENDENCIES: SQLite driver; Gin
 AUTHENTICATION_MIDDLEWARE: NONE
@@ -28,13 +28,13 @@ SERVICE_ID: SERVICE-002
 
 SERVICE_NAME: auth-service
 ENTRYPOINT: `backend/auth-service/cmd/main.go`
-GO_MODULE: `github.com/agrisompo/auth-service` (`backend/auth-service/go.mod`)
+GO_MODULE: `github.com/agronexus/auth-service` (`backend/auth-service/go.mod`)
 LISTEN_ADDRESS: `:<AUTH_SERVICE_PORT>`
 PORT: `8001` default
 ROUTER: Gin `gin.Default()` hosted by `http.Server`
 DATABASE_ACCESS: `shared/database.NewConnection(database.DefaultConfig(cfg.DBPath))`; `AuthService` direct SQL
 DATABASE_FILE_OR_DSN: `DB_PATH`, default `agri-insurance.db`
-SHARED_PACKAGES: `github.com/agrisompo/shared/config`, `github.com/agrisompo/shared/database`
+SHARED_PACKAGES: `github.com/agronexus/shared/config`, `github.com/agronexus/shared/database`
 INTERNAL_NETWORK_DEPENDENCIES: NOT VERIFIED
 EXTERNAL_DEPENDENCIES: SQLite driver, Gin, JWT/bcrypt packages
 AUTHENTICATION_MIDDLEWARE: `middleware.JWTMiddleware(authService)` on protected `/api/auth` group only
@@ -50,7 +50,7 @@ SERVICE_ID: SERVICE-003
 
 SERVICE_NAME: customer-service
 ENTRYPOINT: `backend/customer-service/cmd/main.go`
-GO_MODULE: `github.com/agrisompo/customer-service` (`backend/customer-service/go.mod`)
+GO_MODULE: `github.com/agronexus/customer-service` (`backend/customer-service/go.mod`)
 LISTEN_ADDRESS: `:8004`
 PORT: `8004`
 ROUTER: Gin `gin.Default()`
@@ -72,13 +72,13 @@ SERVICE_ID: SERVICE-004
 
 SERVICE_NAME: gis-report-service
 ENTRYPOINT: `backend/gis-report-service/cmd/main.go`
-GO_MODULE: `github.com/agrisompo/gis-report-service` (`backend/gis-report-service/go.mod`)
+GO_MODULE: `github.com/agronexus/gis-report-service` (`backend/gis-report-service/go.mod`)
 LISTEN_ADDRESS: `:<GIS_SERVICE_PORT>`
 PORT: `8083` default
 ROUTER: Gin `gin.Default()`
 DATABASE_ACCESS: `internal/config.GetDatabase` → SQLite; direct SQL in `GISService`
 DATABASE_FILE_OR_DSN: `DB_PATH`, default `agri-insurance.db`, resolved by shared config
-SHARED_PACKAGES: `github.com/agrisompo/shared/config`
+SHARED_PACKAGES: `github.com/agronexus/shared/config`
 INTERNAL_NETWORK_DEPENDENCIES: invokes local `node ../../frontend/scripts/capture-*.cjs` child processes for PDF generation; no HTTP service client found
 EXTERNAL_DEPENDENCIES: SQLite driver, Gin, gofpdf, Node executable at runtime for report capture
 AUTHENTICATION_MIDDLEWARE: NONE

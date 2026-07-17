@@ -1,17 +1,19 @@
 package handlers
 
 import (
+	"log/slog"
 	"net/http"
+	"os"
 
-	"github.com/agrisompo/gis-report-service/internal/services"
+	"github.com/agronexus/gis-report-service/internal/services"
 	"github.com/gin-gonic/gin"
 )
-import "fmt"
 
 type ReportHandler struct {
 	gisService    *services.GISService
 	reportService *services.ReportService
 }
+
 type FilterReportRequest struct {
 	District string `json:"district"`
 	Crop     string `json:"crop"`
@@ -19,7 +21,6 @@ type FilterReportRequest struct {
 }
 
 func (h *ReportHandler) GenerateFilteredReport(c *gin.Context) {
-
 	var req FilterReportRequest
 
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -44,12 +45,16 @@ func (h *ReportHandler) GenerateFilteredReport(c *gin.Context) {
 		return
 	}
 
+	outputPath := h.reportService.TempFilename("filtered_report", "pdf")
+	defer os.Remove(outputPath)
+
 	err = h.reportService.GenerateFilteredPDF(
 		authHeader,
 		req.District,
 		req.Crop,
 		req.Farmer,
 		fields,
+		outputPath,
 	)
 
 	if err != nil {
@@ -59,11 +64,9 @@ func (h *ReportHandler) GenerateFilteredReport(c *gin.Context) {
 		return
 	}
 
-	c.FileAttachment(
-		"reports/filtered_report.pdf",
-		"filtered_report.pdf",
-	)
+	c.FileAttachment(outputPath, "filtered_report.pdf")
 }
+
 func NewReportHandler(
 	gisService *services.GISService,
 	reportService *services.ReportService,
@@ -75,12 +78,14 @@ func NewReportHandler(
 }
 
 func (h *ReportHandler) GenerateDashboardReport(c *gin.Context) {
-
 	authHeader := c.GetHeader("Authorization")
 
-	fmt.Println("DASHBOARD AUTH:", authHeader)
+	slog.Info("generating dashboard report")
 
-	err := h.reportService.GenerateDashboardPDF(authHeader)
+	outputPath := h.reportService.TempFilename("dashboard_report", "pdf")
+	defer os.Remove(outputPath)
+
+	err := h.reportService.GenerateDashboardPDF(authHeader, outputPath)
 
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{

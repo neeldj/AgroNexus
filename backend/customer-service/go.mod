@@ -1,9 +1,9 @@
-module github.com/agrisompo/customer-service
+module github.com/agronexus/customer-service
 
 go 1.25.0
 
 require (
-	github.com/agrisompo/shared v0.0.0
+	github.com/agronexus/shared v0.0.0
 	github.com/gin-contrib/cors v1.7.7
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.3.1
@@ -11,7 +11,7 @@ require (
 	github.com/mattn/go-sqlite3 v1.14.47
 )
 
-replace github.com/agrisompo/shared => ../shared
+replace github.com/agronexus/shared => ../shared
 
 require (
 	github.com/bytedance/gopkg v0.1.3 // indirect

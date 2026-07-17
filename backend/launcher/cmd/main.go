@@ -14,11 +14,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/agrisompo/launcher/internal/bootstrap"
-	"github.com/agrisompo/launcher/internal/database"
-	"github.com/agrisompo/launcher/internal/dependencies"
-	"github.com/agrisompo/launcher/internal/process"
-	"github.com/agrisompo/launcher/internal/readiness"
+	"github.com/agronexus/launcher/internal/bootstrap"
+	"github.com/agronexus/launcher/internal/database"
+	"github.com/agronexus/launcher/internal/dependencies"
+	"github.com/agronexus/launcher/internal/process"
+	"github.com/agronexus/launcher/internal/readiness"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -328,6 +328,18 @@ func run() int {
 		return exitFailure
 	}
 
+	var preflightChecks []readiness.PortCheck
+	for _, child := range process.BackendChildren {
+		preflightChecks = append(preflightChecks, readiness.PortCheck{
+			Port:    child.Port,
+			Service: child.Label,
+		})
+	}
+	if conflicts := readiness.PreflightCheck(preflightChecks); len(conflicts) > 0 {
+		readiness.PrintPreflightReport(conflicts)
+		return exitFailure
+	}
+
 	pm := process.NewManager(repoRoot)
 	log.Println("Starting child processes...")
 
@@ -463,17 +475,17 @@ func execLookPath(name string) (string, error) {
 }
 
 func loadReadinessTimeout() int {
-	val := os.Getenv("AGRISOMPO_READINESS_TIMEOUT_SECONDS")
+	val := os.Getenv("AGRONEXUS_READINESS_TIMEOUT_SECONDS")
 	if val == "" {
 		return 30
 	}
 	seconds, err := strconv.Atoi(val)
 	if err != nil {
-		log.Printf("Invalid AGRISOMPO_READINESS_TIMEOUT_SECONDS value %q: must be a positive integer", val)
+		log.Printf("Invalid AGRONEXUS_READINESS_TIMEOUT_SECONDS value %q: must be a positive integer", val)
 		return -1
 	}
 	if seconds <= 0 {
-		log.Printf("Invalid AGRISOMPO_READINESS_TIMEOUT_SECONDS value %d: must be positive", seconds)
+		log.Printf("Invalid AGRONEXUS_READINESS_TIMEOUT_SECONDS value %d: must be positive", seconds)
 		return -1
 	}
 	return seconds
@@ -488,6 +500,24 @@ func openBootstrapDB(dbPath string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("ping bootstrap database: %w", err)
 	}
+
+	// Apply production PRAGMAs during bootstrap so WAL mode and other
+	// settings are active before any service connection is established.
+	pragmas := []string{
+		"PRAGMA journal_mode=WAL",
+		"PRAGMA synchronous=NORMAL",
+		"PRAGMA cache_size=-64000",
+		"PRAGMA temp_store=MEMORY",
+		"PRAGMA busy_timeout=5000",
+		"PRAGMA foreign_keys=ON",
+	}
+	for _, p := range pragmas {
+		if _, err := db.Exec(p); err != nil {
+			db.Close()
+			return nil, fmt.Errorf("bootstrap pragma %q: %w", p, err)
+		}
+	}
+
 	return db, nil
 }
 

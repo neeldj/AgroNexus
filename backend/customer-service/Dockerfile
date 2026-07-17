@@ -6,6 +6,7 @@ WORKDIR /app
 
 RUN apk add --no-cache gcc musl-dev linux-headers
 
+COPY backend/shared ./backend/shared
 COPY backend/customer-service ./backend/customer-service
 
 WORKDIR /app/backend/customer-service

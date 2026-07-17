@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/agrisompo/gis-report-service/internal/models"
+	"github.com/agronexus/gis-report-service/internal/models"
 )
 
 // GISService handles GIS and field operations
